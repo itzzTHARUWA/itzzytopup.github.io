@@ -131,6 +131,7 @@ document.getElementById("orderForm").addEventListener("submit", e => {
                   `Please send payment details to complete my order.`;
 
   const whatsappUrl = `https://wa.me{encodeURIComponent(message)}`;
-  window.open(whatsappUrl, "_blank");
+  window.location.href = whatsappUrl;
+});
   hideModal();
 });
