@@ -63,7 +63,6 @@ const gamePackages = {
     "15,000 Coins — Rs. 3,500",
     "W16 Engine / Police Lights — Rs. 850"
   ],
-  
   "COD Mobile (Garena)": [
     "80 CP — Rs. 350",
     "420 CP — Rs. 1,750",
@@ -117,7 +116,7 @@ modal.addEventListener("click", e => {
   if (e.target === modal) hideModal();
 });
 
-// WhatsApp Order Submit
+// WhatsApp Order Submit (Fixed for all mobile browsers)
 document.getElementById("orderForm").addEventListener("submit", e => {
   e.preventDefault();
   const game = modalGame.textContent;
@@ -132,6 +131,4 @@ document.getElementById("orderForm").addEventListener("submit", e => {
 
   const whatsappUrl = `https://wa.me{encodeURIComponent(message)}`;
   window.location.href = whatsappUrl;
-});
-  hideModal();
 });
