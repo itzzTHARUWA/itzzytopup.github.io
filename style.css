@@ -614,3 +614,44 @@ body {
   color: var(--gold);
   font-weight: 600;
 }
+/* SPACING & BREATHING ROOM FIX */
+.container {
+  padding: 20px 16px;
+}
+
+.promo-banner {
+  margin-bottom: 26px;
+}
+
+.category-tabs {
+  margin-bottom: 26px;
+}
+
+.section-head {
+  margin-bottom: 16px;
+}
+
+.app-grid {
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.info-box {
+  margin-bottom: 24px;
+  padding: 20px 16px;
+}
+
+.payment-box {
+  margin-top: 24px;
+  margin-bottom: 28px;
+  padding: 20px 16px;
+}
+
+.reviews-section {
+  margin-top: 28px;
+  margin-bottom: 30px;
+}
+
+.reviews-slider {
+  gap: 14px;
+}
