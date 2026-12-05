@@ -129,6 +129,6 @@ document.getElementById("orderForm").addEventListener("submit", e => {
                   `💎 *Package:* ${pkg}\n\n` +
                   `Please send payment details to complete my order.`;
 
-  const whatsappUrl = `https://wa.me{encodeURIComponent(message)}`;
+  const whatsappUrl = "https://wa.me" + {encodeURIComponent(message);
   window.location.href = whatsappUrl;
 });
