@@ -109,7 +109,7 @@ body {
   left: 16px;
   background: var(--card);
   border: 1px solid var(--card-border);
-  border-radius: 12px;
+  border-radius: 14px;
   padding: 10px;
   z-index: 200;
   min-width: 190px;
