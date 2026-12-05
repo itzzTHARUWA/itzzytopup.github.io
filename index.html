@@ -3,419 +3,187 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050507">
-  <title>ITZZY TOPUP STORE 🎮⚡</title>
+  <meta name="theme-color" content="#0d0d10">
+  <title>ITZZY TOPUP STORE ⚡</title>
   <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<header class="header">
-
-  <a class="brand" href="#home">
-    <div class="logo-frame">
-      <img src="IMG_2681.jpeg" alt="ITZZY Logo">
+  <!-- TOP APP BAR -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button>
+      <a href="#home" class="brand">
+        <img src="IMG_2681.jpeg" alt="ITZZY Logo">
+        <span>ITZZY STORE</span>
+      </a>
     </div>
-  </a>
 
-  <button class="menu-btn" id="menuBtn">☰</button>
+    <div class="header-right">
+      <button class="icon-btn" id="searchToggle" aria-label="Search">🔍</button>
+      <a href="https://wa.me" target="_blank" rel="noopener" class="icon-btn profile-btn" aria-label="Support">💬</a>
+    </div>
+  </header>
 
-  <nav id="nav">
-    <a href="#home">Home</a>
-    <a href="#games">Games</a>
-    <a href="#how">How It Works</a>
-    <a href="#contact">Contact</a>
+  <!-- SEARCH BAR (Hidden by default) -->
+  <div class="search-bar" id="searchBar">
+    <input type="text" id="searchInput" placeholder="Search games, topups, giftcards...">
+  </div>
+
+  <!-- SLIDE MENU -->
+  <nav class="side-nav" id="nav">
+    <a href="#home">🏠 Home</a>
+    <a href="#catalog">🎮 All Games</a>
+    <a href="#how">⚡ How It Works</a>
+    <a href="https://wa.me" target="_blank">💬 WhatsApp Support</a>
   </nav>
 
-  <a class="header-btn" href="#games">
-    Top Up Now ⚡
-  </a>
+  <main class="container" id="home">
 
-</header>
+    <!-- PROMO HERO BANNER -->
+    <section class="promo-banner">
+      <div class="promo-content">
+        <span class="promo-tag">FAST & SECURE</span>
+        <h1>INSTANT GAME TOP-UPS</h1>
+        <p>Diamonds, Gold & Coins delivered in seconds</p>
+        <a href="#catalog" class="promo-btn">Top Up Now ⚡</a>
+      </div>
+    </section>
 
-
-<main>
-
-  <!-- HERO -->
-
-  <section class="hero" id="home">
-
-    <div class="hero-content">
-
-      <span class="badge">
-        ⚡ FAST • SAFE • EASY
-      </span>
-
-      <h1>
-        Game Topups
-        <span>Made Simple.</span>
-      </h1>
-
-      <p>
-        Choose your game, select a package and place your order in seconds.
-      </p>
-
-      <a class="primary-btn" href="#games">
-        Top Up Now →
-      </a>
-
+    <!-- CATEGORY FILTER PILLS -->
+    <div class="category-tabs" id="catalog">
+      <button class="tab-btn active" data-filter="all">POPULAR</button>
+      <button class="tab-btn" data-filter="topups">TOPUPS</button>
+      <button class="tab-btn" data-filter="giftcards">GIFTCARDS</button>
     </div>
 
-
-    <div class="hero-visual">
-
-      <div class="dragon-glow"></div>
-
-
-      <small>
-        GAMING & TOP-UP STORE
-      </small>
-
-    </div>
-
-  </section>
-
-
-  <!-- GAMES -->
-
-  <section class="section" id="games">
-
-    <div class="section-title">
-
-      <div>
-        <span class="eyebrow">
-          SELECT A GAME
-        </span>
-
-        <h2>
-          Popular Games
-        </h2>
+    <!-- POPULAR SECTION -->
+    <section class="store-section">
+      <div class="section-head">
+        <h3>⭐ POPULAR</h3>
+        <span class="status-dot">● ONLINE</span>
       </div>
 
-      <span class="online">
-        ● ONLINE
-      </span>
+      <div class="app-grid" id="gamesGrid">
 
-    </div>
-
-
-    <div class="games-grid">
-
-
-      <!-- FREE FIRE -->
-
-      <article class="game-card">
-
-        <div class="game-image">
-
-          <img
-            src="IMG_2894.jpeg"
-            alt="Free Fire"
-          >
-
-        </div>
-
-        <div class="game-info">
-
-          <span class="tag">
-            POPULAR
-          </span>
-
-          <h3>
-            Free Fire
-          </h3>
-
-          <p>
-            Diamonds & memberships
-          </p>
-
-          <button
-            class="topup-btn"
-            data-game="Free Fire"
-          >
-            Top Up →
-          </button>
-
-        </div>
-
-      </article>
-
-
-      <!-- BLOOD STRIKE -->
-
-      <article class="game-card">
-
-        <div class="game-image">
-
-          <img
-            src="IMG_2893.jpeg"
-            alt="Blood Strike"
-          >
-
-        </div>
-
-        <div class="game-info">
-
-          <h3>
-            Blood Strike
-          </h3>
-
-          <p>
-            Gold & game items
-          </p>
-
-          <button
-            class="topup-btn"
-            data-game="Blood Strike"
-          >
-            Top Up →
-          </button>
-
-        </div>
-
-      </article>
-
-
-      <!-- CAR PARKING -->
-
-      <article class="game-card cpm-card">
-
-        <div class="cpm-image">
-
-          <div class="car-icon">
-            🏎️
+        <!-- FREE FIRE -->
+        <div class="app-card" data-category="topups" data-name="free fire">
+          <div class="card-img">
+            <img src="IMG_2894.jpeg" alt="Free Fire">
+            <span class="hot-badge">HOT</span>
           </div>
-
-          <strong>
-            CAR PARKING
-          </strong>
-
-          <span>
-            MULTIPLAYER
-          </span>
-
+          <h4>Free Fire</h4>
+          <p class="price-from">From Rs. 95</p>
+          <button class="topup-btn" data-game="Free Fire">Top Up</button>
         </div>
 
-        <div class="game-info">
-
-          <h3>
-            Car Parking Multiplayer
-          </h3>
-
-          <p>
-            Coins & game items
-          </p>
-
-          <button
-            class="topup-btn"
-            data-game="Car Parking Multiplayer"
-          >
-            Top Up →
-          </button>
-
+        <!-- BLOOD STRIKE -->
+        <div class="app-card" data-category="topups" data-name="blood strike">
+          <div class="card-img">
+            <img src="IMG_2893.jpeg" alt="Blood Strike">
+          </div>
+          <h4>Blood Strike</h4>
+          <p class="price-from">From Rs. 320</p>
+          <button class="topup-btn" data-game="Blood Strike">Top Up</button>
         </div>
 
-      </article>
+        <!-- CAR PARKING MULTIPLAYER -->
+        <div class="app-card" data-category="topups" data-name="car parking multiplayer">
+          <div class="card-img emoji-box">
+            <span>🏎️</span>
+          </div>
+          <h4>Car Parking</h4>
+          <p class="price-from">From Rs. 450</p>
+          <button class="topup-btn" data-game="Car Parking Multiplayer">Top Up</button>
+        </div>
 
-    </div>
+        <!-- COD MOBILE -->
+        <div class="app-card" data-category="topups" data-name="call of duty mobile codm">
+          <div class="card-img emoji-box">
+            <span>🔫</span>
+          </div>
+          <h4>COD Mobile</h4>
+          <p class="price-from">From Rs. 350</p>
+          <button class="topup-btn" data-game="COD Mobile">Top Up</button>
+        </div>
 
-  </section>
+        <!-- PUBG MOBILE -->
+        <div class="app-card" data-category="topups" data-name="pubg mobile">
+          <div class="card-img emoji-box">
+            <span>🪖</span>
+          </div>
+          <h4>PUBG Mobile</h4>
+          <p class="price-from">From Rs. 380</p>
+          <button class="topup-btn" data-game="PUBG Mobile">Top Up</button>
+        </div>
 
+        <!-- ITUNES / GIFT CARD -->
+        <div class="app-card" data-category="giftcards" data-name="itunes gift card us">
+          <div class="card-img emoji-box">
+            <span></span>
+          </div>
+          <h4>iTunes Card (US)</h4>
+          <p class="price-from">From Rs. 750</p>
+          <button class="topup-btn" data-game="iTunes Gift Card">Buy Card</button>
+        </div>
 
-  <!-- HOW IT WORKS -->
-
-  <section class="section how" id="how">
-
-    <span class="eyebrow">
-      HOW IT WORKS
-    </span>
-
-    <h2>
-      Top up in 3 easy steps
-    </h2>
-
-    <div class="steps">
-
-      <div class="step">
-        <span>01</span>
-        <h3>Choose</h3>
-        <p>Select your game and package.</p>
       </div>
+    </section>
 
-      <div class="step">
-        <span>02</span>
-        <h3>Enter ID</h3>
-        <p>Enter your in-game Player ID.</p>
+    <!-- HOW IT WORKS -->
+    <section class="info-box" id="how">
+      <h3>⚡ How It Works</h3>
+      <div class="info-steps">
+        <div><strong>1. Select</strong><span>Pick your game & pack</span></div>
+        <div><strong>2. Enter ID</strong><span>Type your Player ID</span></div>
+        <div><strong>3. Pay & Get</strong><span>Fast WhatsApp delivery</span></div>
       </div>
+    </section>
 
-      <div class="step">
-        <span>03</span>
-        <h3>Receive</h3>
-        <p>We process your order quickly.</p>
-      </div>
+  </main>
 
-    </div>
-
-  </section>
-
-
-  <!-- CONTACT -->
-
-  <section class="cta" id="contact">
-
-    <div>
-
-      <span class="eyebrow">
-        NEED HELP?
-      </span>
-
-      <h2>
-        Ready to top up?
-      </h2>
-
-      <p>
-        Contact ITZZY TOPUP STORE for support and orders.
-      </p>
-
-    </div>
-
-    <a
-      class="primary-btn"
-      href="https://wa.me/"
-      target="_blank"
-      rel="noopener"
-    >
-      WhatsApp →
+  <!-- BOTTOM APP NAVIGATION BAR -->
+  <nav class="bottom-nav">
+    <a href="#home" class="b-item active">
+      <span>🏠</span>
+      <small>Home</small>
     </a>
+    <a href="#catalog" class="b-item">
+      <span>🎮</span>
+      <small>Catalog</small>
+    </a>
+    <a href="https://wa.me" target="_blank" rel="noopener" class="b-item">
+      <span>💬</span>
+      <small>Support</small>
+    </a>
+  </nav>
 
-  </section>
+  <!-- ORDER MODAL POPUP -->
+  <div class="modal" id="orderModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="close" id="closeModal">×</button>
+      <span class="modal-tag">INSTANT ORDER</span>
+      <h2 id="modalGame">Free Fire</h2>
 
-</main>
+      <form id="orderForm">
+        <label>
+          Player ID / Email
+          <input id="playerId" required placeholder="Enter Player ID">
+        </label>
 
+        <label>
+          Select Package
+          <select id="package"></select>
+        </label>
 
-<!-- FOOTER -->
-
-<footer>
-
-  <div class="footer-brand">
-
-    <img
-      src="IMG_2681.jpeg"
-      alt="ITZZY"
-    >
-
-    <span>
-      ITZZY TOPUP STORE
-    </span>
-
+        <button class="submit-btn" type="submit">
+          Order via WhatsApp →
+        </button>
+      </form>
+      <p class="secure-note">🔒 Fast delivery • 24/7 Support</p>
+    </div>
   </div>
 
-  <span>
-    © 2026 ITZZY TOPUP STORE
-  </span>
-
-</footer>
-
-
-<!-- ORDER MODAL -->
-
-<div
-  class="modal"
-  id="orderModal"
-  aria-hidden="true"
->
-
-  <div class="modal-box">
-
-    <button
-      class="close"
-      id="closeModal"
-    >
-      ×
-    </button>
-
-    <span class="eyebrow">
-      ORDER
-    </span>
-
-    <h2 id="modalGame">
-      Free Fire
-    </h2>
-
-    <form id="orderForm">
-
-      <label>
-        Player ID
-
-        <input
-          id="playerId"
-          required
-          inputmode="numeric"
-          placeholder="Enter Player ID"
-        >
-      </label>
-
-
-      <label>
-        Package
-
-        <select id="package">
-
-          <option>
-            25 Diamonds — Rs. 95
-          </option>
-
-          <option>
-            100 Diamonds — Rs. 350
-          </option>
-
-          <option>
-            310 Diamonds — Rs. 1,040
-          </option>
-
-          <option>
-            520 Diamonds — Rs. 1,720
-          </option>
-
-          <option>
-            1060 Diamonds — Rs. 3,380
-          </option>
-
-          <option>
-            5600 Diamonds — Rs. 16,850
-          </option>
-
-          <option>
-            Weekly — Rs. 590
-          </option>
-
-          <option>
-            Monthly — Rs. 2,920
-          </option>
-
-        </select>
-      </label>
-
-
-      <button
-        class="primary-btn full"
-        type="submit"
-      >
-        Continue Order →
-      </button>
-
-    </form>
-
-    <p class="note">
-      Your order is processed securely.
-    </p>
-
-  </div>
-
-</div>
-
-
-<script src="script.js"></script>
-
+  <script src="script.js"></script>
 </body>
 </html>
