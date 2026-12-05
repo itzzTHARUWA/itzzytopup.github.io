@@ -539,3 +539,78 @@ body {
 .pay-badge.bank {
   border-color: rgba(59, 130, 246, 0.35);
 }
+/* CUSTOMER REVIEWS SECTION */
+.reviews-section {
+  margin-top: 18px;
+}
+
+.rating-pill {
+  font-size: 11px;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--gold);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+
+.reviews-slider {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x mandatory;
+}
+
+.reviews-slider::-webkit-scrollbar {
+  height: 4px;
+}
+
+.reviews-slider::-webkit-scrollbar-thumb {
+  background: rgba(245, 158, 11, 0.3);
+  border-radius: 4px;
+}
+
+.review-card {
+  min-width: 240px;
+  max-width: 260px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.rev-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.rev-top strong {
+  font-size: 12px;
+  color: var(--text);
+}
+
+.stars {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.review-card p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-bottom: 8px;
+}
+
+.review-card small {
+  font-size: 10px;
+  color: var(--gold);
+  font-weight: 600;
+}
