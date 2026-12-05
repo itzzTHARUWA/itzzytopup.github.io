@@ -63,7 +63,8 @@ const gamePackages = {
     "15,000 Coins — Rs. 3,500",
     "W16 Engine / Police Lights — Rs. 850"
   ],
-  "COD Mobile": [
+  
+  "COD Mobile (Garena)": [
     "80 CP — Rs. 350",
     "420 CP — Rs. 1,750",
     "880 CP — Rs. 3,450",
