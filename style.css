@@ -486,3 +486,56 @@ body {
   color: var(--muted);
   margin-top: 12px;
 }
+
+/* ACCEPTED PAYMENT METHODS */
+.payment-box {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.payment-box h3 {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 700;
+  margin-bottom: 12px;
+  letter-spacing: 0.4px;
+}
+
+.payment-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.pay-badge {
+  background: var(--bg);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.pay-badge.binance,
+.pay-badge.crypto {
+  border-color: rgba(245, 158, 11, 0.35);
+  color: var(--gold);
+}
+
+.pay-badge.ezcash,
+.pay-badge.ipay {
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.pay-badge.bank {
+  border-color: rgba(59, 130, 246, 0.35);
+}
