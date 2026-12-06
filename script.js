@@ -132,3 +132,24 @@ document.getElementById("orderForm").addEventListener("submit", e => {
   const whatsappNumber = "94781510831";const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 window.location.href = whatsappUrl;
 });
+document.querySelectorAll(".app-card").forEach(card => {
+  card.addEventListener("click", e => {
+    if (e.target.closest(".topup-btn")) return;
+
+    const gameButton = card.querySelector(".topup-btn");
+    const game = gameButton.dataset.game;
+
+    window.location.href =
+      "product.html?game=" + encodeURIComponent(game);
+  });
+});
+
+document.querySelectorAll(".topup-btn").forEach(btn => {
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+
+    window.location.href =
+      "product.html?game=" +
+      encodeURIComponent(btn.dataset.game);
+  });
+});
