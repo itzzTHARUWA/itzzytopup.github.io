@@ -74,7 +74,58 @@ packages.forEach(([name, price]) => {
       "Player ID: " + playerId + "\n" +
       "Package: " + name + " — " + price;
 
-    window.location.href =
+    let selectedPackage = "";
+
+const orderButton = document.getElementById("orderButton");
+
+packages.forEach(([name, price]) => {
+  const card = document.createElement("button");
+
+  card.type = "button";
+  card.className = "package-card";
+  card.innerHTML = `
+    <strong>${name}</strong>
+    <span>${price}</span>
+  `;
+
+  card.addEventListener("click", () => {
+    document.querySelectorAll(".package-card").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    card.classList.add("selected");
+    selectedPackage = `${name} — ${price}`;
+    orderButton.disabled = false;
+  });
+
+  grid.appendChild(card);
+});
+
+orderButton.addEventListener("click", () => {
+  const playerId = document.getElementById("playerId").value.trim();
+
+  if (!playerId) {
+    alert("Please enter your Player ID");
+    document.getElementById("playerId").focus();
+    return;
+  }
+
+  if (!selectedPackage) {
+    alert("Please select a package");
+    return;
+  }
+
+  const whatsappNumber = "94781510831";
+  const message =
+    "NEW ORDER - ITZZY TOPUP STORE\n\n" +
+    "Game: " + game + "\n" +
+    "Player ID: " + playerId + "\n" +
+    "Package: " + selectedPackage;
+
+  window.location.href =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+});
       "https://wa.me/" + whatsappNumber +
       "?text=" + encodeURIComponent(message);
   });
