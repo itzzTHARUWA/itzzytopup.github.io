@@ -66,3 +66,20 @@ document.querySelectorAll(".app-card").forEach(card => {
       "product.html?game=" + encodeURIComponent(game);
   });
 });
+window.addEventListener("load", () => {
+  if (sessionStorage.getItem("introShown")) return;
+
+  sessionStorage.setItem("introShown", "true");
+
+  setTimeout(() => {
+    const intro = document.getElementById("gameIntro");
+
+    if (!intro) return;
+
+    intro.style.opacity = "0";
+
+    setTimeout(() => {
+      intro.remove();
+    }, 500);
+  }, 2200);
+});
