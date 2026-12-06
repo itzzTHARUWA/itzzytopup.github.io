@@ -73,5 +73,5 @@ window.addEventListener("load", () => {
   setTimeout(() => {
     intro.style.opacity = "0";
     setTimeout(() => intro.remove(), 400);
-  }, 1600);
+  }, 1100);
 });
