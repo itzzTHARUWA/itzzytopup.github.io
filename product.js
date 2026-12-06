@@ -46,47 +46,18 @@ const game = params.get("game") || "Free Fire";
 document.getElementById("productName").textContent = game;
 
 const grid = document.getElementById("packageGrid");
+const orderButton = document.getElementById("orderButton");
+const playerIdInput = document.getElementById("playerId");
+
+let selectedPackage = "";
+
 const packages = gamePackages[game] || [];
 
 packages.forEach(([name, price]) => {
   const card = document.createElement("button");
   card.type = "button";
   card.className = "package-card";
-
-  card.innerHTML = `
-    <strong>${name}</strong>
-    <span>${price}</span>
-  `;
-
-  card.addEventListener("click", () => {
-    const playerId = document.getElementById("playerId").value.trim();
-
-    if (!playerId) {
-      alert("Please enter your Player ID");
-      document.getElementById("playerId").focus();
-      return;
-    }
-
-    const whatsappNumber = "94781510831";
-    const message =
-      "NEW ORDER - ITZZY TOPUP STORE\n\n" +
-      "Game: " + game + "\n" +
-      "Player ID: " + playerId + "\n" +
-      "Package: " + name + " — " + price;
-
-    let selectedPackage = "";
-
-const orderButton = document.getElementById("orderButton");
-
-packages.forEach(([name, price]) => {
-  const card = document.createElement("button");
-
-  card.type = "button";
-  card.className = "package-card";
-  card.innerHTML = `
-    <strong>${name}</strong>
-    <span>${price}</span>
-  `;
+  card.innerHTML = `<strong>${name}</strong><span>${price}</span>`;
 
   card.addEventListener("click", () => {
     document.querySelectorAll(".package-card").forEach(item => {
@@ -102,11 +73,11 @@ packages.forEach(([name, price]) => {
 });
 
 orderButton.addEventListener("click", () => {
-  const playerId = document.getElementById("playerId").value.trim();
+  const playerId = playerIdInput.value.trim();
 
   if (!playerId) {
     alert("Please enter your Player ID");
-    document.getElementById("playerId").focus();
+    playerIdInput.focus();
     return;
   }
 
@@ -125,10 +96,4 @@ orderButton.addEventListener("click", () => {
   window.location.href =
     "https://wa.me/" + whatsappNumber +
     "?text=" + encodeURIComponent(message);
-});
-      "https://wa.me/" + whatsappNumber +
-      "?text=" + encodeURIComponent(message);
-  });
-
-  grid.appendChild(card);
 });
