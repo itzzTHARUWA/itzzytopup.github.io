@@ -108,13 +108,14 @@ document.querySelectorAll(".app-card").forEach(card => {
       "product.html?game=" + encodeURIComponent(game);
   });
 });
+document.querySelectorAll(".app-card").forEach(card => {
+  const button = card.querySelector(".topup-btn");
+  const game = button.dataset.game;
 
-document.querySelectorAll(".topup-btn").forEach(btn => {
-  btn.addEventListener("click", e => {
-    e.stopPropagation();
+  card.style.cursor = "pointer";
 
+  card.addEventListener("click", () => {
     window.location.href =
-      "product.html?game=" +
-      encodeURIComponent(btn.dataset.game);
+      "product.html?game=" + encodeURIComponent(game);
   });
 });
