@@ -125,7 +125,7 @@ if (snowCanvas && snowButton) {
 
   function setSnow(on) {
     snowOn = on;
-    snowButton.textContent = on ? "❄ Hima: ON" : "❄ Hima: OFF";
+    snowButton.textContent = on ? "❄: ON" : "❄: OFF";
     snowButton.setAttribute("aria-pressed", String(on));
     localStorage.setItem("homeSnow", on ? "on" : "off");
 
