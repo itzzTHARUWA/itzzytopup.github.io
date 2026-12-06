@@ -67,20 +67,11 @@ document.querySelectorAll(".app-card").forEach(card => {
   });
 });
 window.addEventListener("load", () => {
-  if (sessionStorage.getItem("introShown")) {
-    document.getElementById("gameIntro")?.remove();
-    return;
-  }
-
-  sessionStorage.setItem("introShown", "true");
+  const intro = document.getElementById("gameIntro");
+  if (!intro) return;
 
   setTimeout(() => {
-    const intro = document.getElementById("gameIntro");
-
-    if (!intro) return;
-
     intro.style.opacity = "0";
-
     setTimeout(() => intro.remove(), 400);
-  }, 1500);
+  }, 1600);
 });
