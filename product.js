@@ -67,7 +67,7 @@ packages.forEach(([name, price]) => {
       return;
     }
 
-    const whatsappNumber = "947XXXXXXXX";
+    const whatsappNumber = "94781510831";
     const message =
       "NEW ORDER - ITZZY TOPUP STORE\n\n" +
       "Game: " + game + "\n" +
