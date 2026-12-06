@@ -67,7 +67,10 @@ document.querySelectorAll(".app-card").forEach(card => {
   });
 });
 window.addEventListener("load", () => {
-  if (sessionStorage.getItem("introShown")) return;
+  if (sessionStorage.getItem("introShown")) {
+    document.getElementById("gameIntro")?.remove();
+    return;
+  }
 
   sessionStorage.setItem("introShown", "true");
 
@@ -78,8 +81,6 @@ window.addEventListener("load", () => {
 
     intro.style.opacity = "0";
 
-    setTimeout(() => {
-      intro.remove();
-    }, 500);
-  }, 2200);
+    setTimeout(() => intro.remove(), 400);
+  }, 1500);
 });
