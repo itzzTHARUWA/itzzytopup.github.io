@@ -4,30 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ITZZY Product</title>
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
-  <main class="container">
+  <main class="container product-page">
+    <a href="index.html" class="back-btn">← Back</a>
     <h1 id="productName">Select Game</h1>
 
-    <form id="productForm">
-      <label>
-        Player ID / Email
-        <input id="playerId" required>
-      </label>
+    <label class="input-label">
+      Player ID
+      <input id="playerId" required placeholder="Enter Player ID">
+    </label>
 
-      <label>
-        Select Package
-        <select id="package" required></select>
-      </label>
-
-      <button type="submit" class="submit-btn">
-        Order via WhatsApp →
-      </button>
-    </form>
+    <div id="packageGrid" class="package-grid"></div>
   </main>
 
-  <script src="product.js"></script>
+  <script src="product.js?v=5"></script>
 </body>
 </html>
