@@ -734,19 +734,16 @@ body {
 }
 
 .intro-core {
-  width: 110px;
-  height: 110px;
-  position: relative;
-  display: grid;
-  place-items: center;
+  width: 72px;
+  height: 72px;
 }
 
 .intro-core img {
-  width: 70px;
-  height: 70px;
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
   border-radius: 50%;
   border: 2px solid #f59e0b;
-  object-fit: cover;
 }
 
 .scan-ring {
