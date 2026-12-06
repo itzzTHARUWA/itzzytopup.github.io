@@ -710,3 +710,12 @@ body {
   white-space: nowrap;
   margin-left: 12px;
 }
+.submit-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.package-card.selected {
+  border-color: var(--gold);
+  background: rgba(245, 158, 11, 0.15);
+}
