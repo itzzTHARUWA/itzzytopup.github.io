@@ -81,41 +81,6 @@ const gamePackages = {
   ]
 };
 
-// Order Modal Logic
-const modal = document.getElementById("orderModal");
-const modalGame = document.getElementById("modalGame");
-const closeModal = document.getElementById("closeModal");
-const packageSelect = document.getElementById("package");
-
-document.querySelectorAll(".topup-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    const selectedGame = btn.dataset.game;
-    modalGame.textContent = selectedGame;
-
-    packageSelect.innerHTML = "";
-    const packages = gamePackages[selectedGame] || gamePackages["Free Fire"];
-    packages.forEach(pkgText => {
-      const option = document.createElement("option");
-      option.value = pkgText;
-      option.textContent = pkgText;
-      packageSelect.appendChild(option);
-    });
-
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-  });
-});
-
-function hideModal() {
-  modal.classList.remove("open");
-  modal.setAttribute("aria-hidden", "true");
-}
-
-closeModal.addEventListener("click", hideModal);
-modal.addEventListener("click", e => {
-  if (e.target === modal) hideModal();
-});
-
 // WhatsApp Order Submit (Fixed for all mobile browsers)
 document.getElementById("orderForm").addEventListener("submit", e => {
   e.preventDefault();
