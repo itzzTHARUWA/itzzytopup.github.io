@@ -59,7 +59,7 @@ document.getElementById("productForm").addEventListener("submit", e => {
 
   const playerId = document.getElementById("playerId").value.trim();
   const packageText = packageSelect.value;
-  const whatsappNumber = "947XXXXXXXX";
+  const whatsappNumber = "94781510831";
 
   const message =
     "NEW ORDER - ITZZY TOPUP STORE\n\n" +
