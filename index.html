@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d10">
   <title>ITZZY TOPUP STORE ⚡</title>
-  <link rel="stylesheet" href="style.css?v=3">
-  <link rel="stylesheet" href="icon-overrides.css?v=1">
   <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="icon-overrides.css?v=2">
+  <style>
+    #snowToggle {
+      position: fixed !important;
+      right: 14px !important;
+      bottom: 70px !important;
+      z-index: 10003 !important;
+    }
+  </style>
 </head>
 <body>
  <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" type="button" aria-pressed="true">
   ❄ Hima: ON
-</button> 
+</button>
 <div class="game-intro" id="gameIntro">
   <div class="intro-core">
     <div class="scan-ring"></div>
@@ -35,10 +42,18 @@
 
     <div class="header-right">
       <button class="icon-btn" id="searchToggle" aria-label="Search">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <path d="M16 16l5 5"></path>
+        </svg>
       </button>
       <a href="https://wa.me" target="_blank" rel="noopener" class="icon-btn profile-btn" aria-label="Support">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"></path><path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path><path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path><path d="M16 17v1a3 3 0 0 1-3 3h-2"></path></svg>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12v-1a8 8 0 0 1 16 0v1"></path>
+          <path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path>
+          <path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path>
+          <path d="M16 17v1a3 3 0 0 1-3 3h-2"></path>
+        </svg>
       </a>
     </div>
   </header>
@@ -57,7 +72,6 @@
   </nav>
 
   <main class="container" id="home">
-
     <!-- PROMO HERO BANNER -->
     <section class="promo-banner">
       <div class="promo-content">
@@ -83,8 +97,7 @@
       </div>
 
       <div class="app-grid" id="gamesGrid">
-
-                <!-- FREE FIRE -->
+        <!-- FREE FIRE -->
         <div class="app-card" data-category="topups" data-name="free fire">
           <div class="card-img">
             <img src="IMG_3567.jpeg" alt="Free Fire">
@@ -94,7 +107,6 @@
           <p class="price-from">From Rs. 95</p>
           <button class="topup-btn" data-game="Free Fire">Top Up</button>
         </div>
-
 
         <!-- BLOOD STRIKE -->
         <div class="app-card" data-category="topups" data-name="blood strike">
@@ -106,7 +118,7 @@
           <button class="topup-btn" data-game="Blood Strike">Top Up</button>
         </div>
 
-                <!-- CAR PARKING MULTIPLAYER -->
+        <!-- CAR PARKING MULTIPLAYER -->
         <div class="app-card" data-category="topups" data-name="car parking multiplayer">
           <div class="card-img">
             <img src="IMG_3566.jpeg" alt="Car Parking">
@@ -116,8 +128,7 @@
           <button class="topup-btn" data-game="Car Parking Multiplayer">Top Up</button>
         </div>
 
-
-                <!-- COD MOBILE (GARENA) -->
+        <!-- COD MOBILE (GARENA) -->
         <div class="app-card" data-category="topups" data-name="call of duty mobile codm garena">
           <div class="card-img">
             <img src="IMG_3569.jpeg" alt="COD Mobile Garena">
@@ -126,7 +137,6 @@
           <p class="price-from">From Rs. 350</p>
           <button class="topup-btn" data-game="COD Mobile (Garena)">Top Up</button>
         </div>
-
 
         <!-- PUBG MOBILE -->
         <div class="app-card" data-category="topups" data-name="pubg mobile">
@@ -138,7 +148,6 @@
           <button class="topup-btn" data-game="PUBG Mobile">Top Up</button>
         </div>
 
-
         <!-- ITUNES / GIFT CARD -->
         <div class="app-card" data-category="giftcards" data-name="itunes gift card us">
           <div class="card-img emoji-box">
@@ -148,7 +157,6 @@
           <p class="price-from">From Rs. 750</p>
           <button class="topup-btn" data-game="iTunes Gift Card">Buy Card</button>
         </div>
-
       </div>
     </section>
 
@@ -161,7 +169,7 @@
         <div><strong>3. Pay & Get</strong><span>Fast WhatsApp delivery</span></div>
       </div>
     </section>
-   
+
     <!-- ACCEPTED PAYMENT METHODS -->
     <section class="payment-box">
       <h3>💳 Accepted Payment Methods</h3>
@@ -173,7 +181,8 @@
         <span class="pay-badge ipay">⚡ iPay</span>
       </div>
     </section>
-        <!-- CUSTOMER REVIEWS -->
+
+    <!-- CUSTOMER REVIEWS -->
     <section class="reviews-section">
       <div class="section-head">
         <h3>⭐ Customer Reviews</h3>
@@ -209,7 +218,6 @@
         </div>
       </div>
     </section>
-
   </main>
 
   <!-- BOTTOM APP NAVIGATION BAR -->
@@ -223,12 +231,16 @@
       <small>Catalog</small>
     </a>
     <a href="https://wa.me" target="_blank" rel="noopener" class="b-item">
-      <svg class="support-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"></path><path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path><path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path><path d="M16 17v1a3 3 0 0 1-3 3h-2"></path></svg>
+      <svg class="support-nav-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 12v-1a8 8 0 0 1 16 0v1"></path>
+        <path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path>
+        <path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path>
+        <path d="M16 17v1a3 3 0 0 1-3 3h-2"></path>
+      </svg>
       <small>Support</small>
     </a>
   </nav>
 
-    
-   <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>
