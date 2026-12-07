@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0d0d10">
   <title>ITZZY TOPUP STORE ⚡</title>
   <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="icon-overrides.css?v=1">
 </head>
 <body>
  <canvas id="snowCanvas" aria-hidden="true"></canvas>
@@ -32,8 +33,12 @@
     </div>
 
     <div class="header-right">
-      <button class="icon-btn" id="searchToggle" aria-label="Search">🔍</button>
-      <a href="https://wa.me" target="_blank" rel="noopener" class="icon-btn profile-btn" aria-label="Support">💬</a>
+      <button class="icon-btn" id="searchToggle" aria-label="Search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>
+      </button>
+      <a href="https://wa.me" target="_blank" rel="noopener" class="icon-btn profile-btn" aria-label="Support">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"></path><path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path><path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path><path d="M16 17v1a3 3 0 0 1-3 3h-2"></path></svg>
+      </a>
     </div>
   </header>
 
@@ -217,7 +222,7 @@
       <small>Catalog</small>
     </a>
     <a href="https://wa.me" target="_blank" rel="noopener" class="b-item">
-      <span>💬</span>
+      <svg class="support-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"></path><path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path><path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path><path d="M16 17v1a3 3 0 0 1-3 3h-2"></path></svg>
       <small>Support</small>
     </a>
   </nav>
