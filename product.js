@@ -33,7 +33,7 @@ const gamePackages = {
     ["325 UC", "Rs. 1,850"],
     ["660 UC", "Rs. 3,650"]
   ],
-  "iTunes Gift Card": [
+  "Apple USA": [
     ["$2 US Gift Card", "Rs. 750"],
     ["$5 US Gift Card", "Rs. 1,850"],
     ["$10 US Gift Card", "Rs. 3,600"]
