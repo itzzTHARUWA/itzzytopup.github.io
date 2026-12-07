@@ -29,3 +29,28 @@
   bottom: 70px !important;
   z-index: 10003 !important;
 }
+
+/* Replace bottom-nav emoji icons with clean SVG-style icons */
+.bottom-nav .b-item span {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  font-size: 0;
+  background: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+.bottom-nav .b-item:nth-child(1) span {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11.5 12 4l9 7.5v8a1.5 1.5 0 0 1-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 0 1 3 19.5z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 11.5 12 4l9 7.5v8a1.5 1.5 0 0 1-1.5 1.5h-5v-6h-5v6h-5A1.5 1.5 0 0 1 3 19.5z' fill='black'/%3E%3C/svg%3E");
+}
+
+.bottom-nav .b-item:nth-child(2) span {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 8h10a4 4 0 0 1 3.8 5.2l-1.1 3.3A2.6 2.6 0 0 1 17.2 18l-1.7-1.7H8.5L6.8 18a2.6 2.6 0 0 1-2.5-1.5l-1.1-3.3A4 4 0 0 1 7 8zm-1 4v2h2v-2H6zm2-2v2h2v-2H8zm5.5.5h1v3h-1zm2.5 1h1v1h-1zm-8 0H7v1h1zm5-2h1v1h-1z' fill='black'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 8h10a4 4 0 0 1 3.8 5.2l-1.1 3.3A2.6 2.6 0 0 1 17.2 18l-1.7-1.7H8.5L6.8 18a2.6 2.6 0 0 1-2.5-1.5l-1.1-3.3A4 4 0 0 1 7 8zm-1 4v2h2v-2H6zm2-2v2h2v-2H8zm5.5.5h1v3h-1zm2.5 1h1v1h-1zm-8 0H7v1h1zm5-2h1v1h-1z' fill='black'/%3E%3C/svg%3E");
+}
