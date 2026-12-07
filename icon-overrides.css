@@ -21,3 +21,8 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Move snow toggle above the bottom navigation */
+#snowToggle {
+  bottom: 70px;
+}
