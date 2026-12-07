@@ -66,6 +66,7 @@ document.querySelectorAll(".app-card").forEach(card => {
       "product.html?game=" + encodeURIComponent(game);
   });
 });
+
 window.addEventListener("load", () => {
   const intro = document.getElementById("gameIntro");
   if (!intro) return;
@@ -75,6 +76,28 @@ window.addEventListener("load", () => {
     setTimeout(() => intro.remove(), 400);
   }, 1100);
 });
+
+// Promotion banner image
+const promoBanner = document.querySelector(".promo-banner");
+
+if (promoBanner) {
+  promoBanner.replaceChildren();
+
+  const promoLink = document.createElement("a");
+  promoLink.href = "#catalog";
+  promoLink.setAttribute("aria-label", "Browse game top-ups");
+  promoLink.style.cssText = "display:block;width:100%;height:100%;";
+
+  const promoImage = document.createElement("img");
+  promoImage.src = "IMG_3596.png?v=1";
+  promoImage.alt = "ITZZY Topup promotion";
+  promoImage.loading = "eager";
+  promoImage.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;";
+
+  promoLink.appendChild(promoImage);
+  promoBanner.appendChild(promoLink);
+}
+
 const snowCanvas = document.getElementById("snowCanvas");
 const snowButton = document.getElementById("snowToggle");
 
