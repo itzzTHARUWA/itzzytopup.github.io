@@ -10,11 +10,12 @@ const gamePackages = {
     ["Monthly Membership", "Rs. 2,920"]
   ],
   "Blood Strike": [
-    ["100 Gold", "Rs. 320"],
-    ["300 Gold", "Rs. 950"],
-    ["500 Gold", "Rs. 1,550"],
-    ["1000 Gold", "Rs. 3,050"],
-    ["Strike Pass", "Rs. 1,450"]
+    ["100+5 Gold", "Rs. 275"],
+    ["300+20 Gold", "Rs. 335"],
+    ["500+40 Gold", "Rs. 1,390"],
+    ["1000+100 Gold", "Rs. 2,780"],
+    ["2000+260 Gold", "Rs. 5,580"],
+    ["5000+800 Gold", "Rs. 13,900"]
   ],
   "Car Parking Multiplayer": [
     ["1,000 Coins", "Rs. 450"],
