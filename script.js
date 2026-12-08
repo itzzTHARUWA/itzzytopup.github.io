@@ -77,10 +77,10 @@ window.addEventListener("load", () => {
   }, 1100);
 });
 
-// Auto-sliding promotion banner
-const promoBanner = document.querySelector(".promo-banner");
+// Auto-sliding image banner. Keep the original text promotion underneath it.
+const promoTextBanner = document.querySelector(".promo-banner");
 
-if (promoBanner) {
+if (promoTextBanner) {
   const promoImages = [
     { src: "IMG_3604.png", alt: "Promotion banner 1" },
     { src: "IMG_3601.png", alt: "Promotion banner 2" },
@@ -88,32 +88,34 @@ if (promoBanner) {
     { src: "IMG_3602.png", alt: "Promotion banner 4" }
   ];
 
-  promoBanner.replaceChildren();
-  promoBanner.style.cssText = "position:relative;display:block;width:100%;aspect-ratio:3/1;min-height:0;padding:0;overflow:hidden;border-radius:20px;";
+  const slider = document.createElement("section");
+  slider.className = "promo-image-slider";
+  slider.setAttribute("aria-label", "Promotions");
+  slider.style.cssText = "position:relative;display:block;width:100%;aspect-ratio:3/1;min-height:110px;margin:0 0 14px;padding:0;overflow:hidden;border:1px solid rgba(245,158,11,.4);border-radius:20px;";
 
   const track = document.createElement("div");
   track.style.cssText = "display:flex;width:100%;height:100%;transition:transform 450ms ease;";
-  promoBanner.appendChild(track);
+  slider.appendChild(track);
 
   promoImages.forEach((item, index) => {
-    const slide = document.createElement("a");
-    slide.href = "#catalog";
-    slide.setAttribute("aria-label", `Promotion ${index + 1}: browse top-ups`);
-    slide.style.cssText = "display:block;position:relative;flex:0 0 100%;width:100%;height:100%;";
+    const link = document.createElement("a");
+    link.href = "#catalog";
+    link.setAttribute("aria-label", `Promotion ${index + 1}: browse top-ups`);
+    link.style.cssText = "display:block;flex:0 0 100%;width:100%;height:100%;";
 
     const image = document.createElement("img");
-    image.src = `${item.src}?v=1`;
+    image.src = `${item.src}?v=2`;
     image.alt = item.alt;
     image.loading = index === 0 ? "eager" : "lazy";
-    image.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;";
-    slide.appendChild(image);
-    track.appendChild(slide);
+    image.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;";
+    link.appendChild(image);
+    track.appendChild(link);
   });
 
   const dots = document.createElement("div");
-  dots.setAttribute("aria-label", "Promotion slides");
-  dots.style.cssText = "position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:2;";
-  promoBanner.appendChild(dots);
+  dots.setAttribute("aria-label", "Choose a promotion");
+  dots.style.cssText = "position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:8px;z-index:2;";
+  slider.appendChild(dots);
 
   let activeSlide = 0;
   let autoSlide;
@@ -145,10 +147,10 @@ if (promoBanner) {
   }
 
   let touchStartX = 0;
-  promoBanner.addEventListener("touchstart", event => {
+  slider.addEventListener("touchstart", event => {
     touchStartX = event.changedTouches[0].clientX;
   }, { passive: true });
-  promoBanner.addEventListener("touchend", event => {
+  slider.addEventListener("touchend", event => {
     const deltaX = event.changedTouches[0].clientX - touchStartX;
     if (Math.abs(deltaX) > 40) {
       showSlide(activeSlide + (deltaX < 0 ? 1 : -1));
@@ -156,6 +158,8 @@ if (promoBanner) {
     }
   }, { passive: true });
 
+  // Insert the image carousel just above the existing text banner.
+  promoTextBanner.parentNode.insertBefore(slider, promoTextBanner);
   showSlide(0);
   startAutoSlide();
 }
