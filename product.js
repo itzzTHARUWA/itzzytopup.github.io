@@ -24,10 +24,15 @@ const gamePackages = {
     ["W16 Engine / Police Lights", "Rs. 400"]
   ],
   "COD Mobile (Garena)": [
-    ["80 CP", "Rs. 350"],
-    ["420 CP", "Rs. 1,750"],
-    ["880 CP", "Rs. 3,450"],
-    ["Battle Pass", "Rs. 1,650"]
+    ["115 CP", "Rs. 435"],
+    ["253 CP", "Rs. 1,750"],
+    ["529 CP", "Rs. 1,730"],
+    ["794 CP", "Rs. 2,590"],
+    ["1053 CP", "Rs. 3,450"],
+    ["1323 CP", "Rs. 4,315"],
+    ["2760 CP", "Rs. 8,625"],
+    ["6440 CP", "Rs. 17,245"],
+    ["9200 CP", "Rs. 25,860"]
   ],
   "PUBG Mobile": [
     ["60 UC", "Rs. 345"],
