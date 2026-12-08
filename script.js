@@ -77,7 +77,7 @@ window.addEventListener("load", () => {
   }, 1100);
 });
 
-// Auto-sliding image banner. Keep the original text promotion underneath it.
+// Auto-sliding promotion images; remove the old text promo and leave more space before category tabs.
 const promoTextBanner = document.querySelector(".promo-banner");
 
 if (promoTextBanner) {
@@ -91,7 +91,7 @@ if (promoTextBanner) {
   const slider = document.createElement("section");
   slider.className = "promo-image-slider";
   slider.setAttribute("aria-label", "Promotions");
-  slider.style.cssText = "position:relative;display:block;width:100%;aspect-ratio:3/1;min-height:110px;margin:0 0 14px;padding:0;overflow:hidden;border:1px solid rgba(245,158,11,.4);border-radius:20px;";
+  slider.style.cssText = "position:relative;display:block;width:100%;aspect-ratio:3/1;min-height:110px;margin:0 0 34px;padding:0;overflow:hidden;border:1px solid rgba(245,158,11,.4);border-radius:20px;";
 
   const track = document.createElement("div");
   track.style.cssText = "display:flex;width:100%;height:100%;transition:transform 450ms ease;";
@@ -104,7 +104,7 @@ if (promoTextBanner) {
     link.style.cssText = "display:block;flex:0 0 100%;width:100%;height:100%;";
 
     const image = document.createElement("img");
-    image.src = `${item.src}?v=2`;
+    image.src = `${item.src}?v=3`;
     image.alt = item.alt;
     image.loading = index === 0 ? "eager" : "lazy";
     image.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;";
@@ -158,8 +158,9 @@ if (promoTextBanner) {
     }
   }, { passive: true });
 
-  // Insert the image carousel just above the existing text banner.
+  // Insert the carousel where the old text banner was, then remove that text banner.
   promoTextBanner.parentNode.insertBefore(slider, promoTextBanner);
+  promoTextBanner.remove();
   showSlide(0);
   startAutoSlide();
 }
