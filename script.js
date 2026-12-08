@@ -82,11 +82,10 @@ const promoBanner = document.querySelector(".promo-banner");
 
 if (promoBanner) {
   const promoImages = [
-    { src: "IMG_3596.png", alt: "Call of Duty Mobile promotion" },
-    { src: "IMG_3604.png", alt: "Promotion banner 2" },
-    { src: "IMG_3601.png", alt: "Promotion banner 3" },
-    { src: "IMG_3603.png", alt: "Promotion banner 4" },
-    { src: "IMG_3602.png", alt: "Promotion banner 5" }
+    { src: "IMG_3604.png", alt: "Promotion banner 1" },
+    { src: "IMG_3601.png", alt: "Promotion banner 2" },
+    { src: "IMG_3603.png", alt: "Promotion banner 3" },
+    { src: "IMG_3602.png", alt: "Promotion banner 4" }
   ];
 
   promoBanner.replaceChildren();
