@@ -18,10 +18,10 @@ const gamePackages = {
     ["5000+800 Gold", "Rs. 13,900"]
   ],
   "Car Parking Multiplayer": [
-    ["1,000 Coins", "Rs. 450"],
-    ["5,000 Coins", "Rs. 1,500"],
-    ["15,000 Coins", "Rs. 3,500"],
-    ["W16 Engine / Police Lights", "Rs. 850"]
+    ["5K Coins", "Rs. 300"],
+    ["100K Coins", "Rs. 640"],
+    ["500K Coins", "Rs. 950"],
+    ["W16 Engine / Police Lights", "Rs. 400"]
   ],
   "COD Mobile (Garena)": [
     ["80 CP", "Rs. 350"],
