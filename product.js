@@ -1,5 +1,5 @@
 const gamePackages = {
-  "Free Fire": [
+  "Free Fire(SG)": [
     ["25 Diamonds", "Rs. 95"],
     ["100 Diamonds", "Rs. 350"],
     ["310 Diamonds", "Rs. 1,040"],
@@ -9,7 +9,7 @@ const gamePackages = {
     ["Weekly Membership", "Rs. 590"],
     ["Monthly Membership", "Rs. 2,920"]
   ],
-  "Blood Strike": [
+  "Blood Strike(Gold)": [
     ["100+5 Gold", "Rs. 275"],
     ["300+20 Gold", "Rs. 335"],
     ["500+40 Gold", "Rs. 1,390"],
@@ -17,7 +17,7 @@ const gamePackages = {
     ["2000+260 Gold", "Rs. 5,580"],
     ["5000+800 Gold", "Rs. 13,900"]
   ],
-  "Car Parking Multiplayer": [
+  "Car Parking Multiplayer(Coin)": [
     ["5K Coins", "Rs. 300"],
     ["100K Coins", "Rs. 640"],
     ["500K Coins", "Rs. 950"],
@@ -34,7 +34,7 @@ const gamePackages = {
     ["6440 CP", "Rs. 17,245"],
     ["9200 CP", "Rs. 25,860"]
   ],
-  "PUBG Mobile": [
+  "PUBG Mobile(UC)": [
     ["60 UC", "Rs. 345"],
     ["325 (300+25) UC", "Rs. 1,765"],
     ["660 (600+60) UC", "Rs. 3,500"],
