@@ -1,3 +1,17 @@
+// Swap the Car Parking Multiplayer and PUBG Mobile card positions.
+const gamesGrid = document.getElementById("gamesGrid");
+if (gamesGrid) {
+  const carParkingCard = gamesGrid.querySelector('[data-name="car parking multiplayer"]');
+  const pubgCard = gamesGrid.querySelector('[data-name="pubg mobile"]');
+
+  if (carParkingCard && pubgCard) {
+    const marker = document.createComment("card position");
+    carParkingCard.replaceWith(marker);
+    pubgCard.replaceWith(carParkingCard);
+    marker.replaceWith(pubgCard);
+  }
+}
+
 // Menu
 const menuBtn = document.getElementById("menuBtn");
 const nav = document.getElementById("nav");
@@ -52,7 +66,7 @@ document.querySelectorAll(".tab-btn").forEach(tab => {
   });
 });
 
-// Card හෝ Top Up button එක tap කළාම product page එකට යන්න
+// Card හෝ Top Up button එක tap කළාම product page ��කට යන්න
 document.querySelectorAll(".app-card").forEach(card => {
   const gameButton = card.querySelector(".topup-btn");
 
