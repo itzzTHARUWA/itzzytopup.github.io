@@ -17,7 +17,7 @@ const gamePackages = {
     ["2000+260 Gold", "Rs. 5,580"],
     ["5000+800 Gold", "Rs. 13,900"]
   ],
-  "Car Parking Multiplayer(Coin)": [
+  "Car Parking Multiplayer": [
     ["5K Coins", "Rs. 300"],
     ["100K Coins", "Rs. 640"],
     ["500K Coins", "Rs. 950"],
