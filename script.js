@@ -77,25 +77,88 @@ window.addEventListener("load", () => {
   }, 1100);
 });
 
-// Promotion banner image
+// Auto-sliding promotion banner
 const promoBanner = document.querySelector(".promo-banner");
 
 if (promoBanner) {
+  const promoImages = [
+    { src: "IMG_3596.png", alt: "Call of Duty Mobile promotion" },
+    { src: "IMG_3604.png", alt: "Promotion banner 2" },
+    { src: "IMG_3601.png", alt: "Promotion banner 3" },
+    { src: "IMG_3603.png", alt: "Promotion banner 4" },
+    { src: "IMG_3602.png", alt: "Promotion banner 5" }
+  ];
+
   promoBanner.replaceChildren();
+  promoBanner.style.cssText = "position:relative;display:block;width:100%;aspect-ratio:3/1;min-height:0;padding:0;overflow:hidden;border-radius:20px;";
 
-  const promoLink = document.createElement("a");
-  promoLink.href = "#catalog";
-  promoLink.setAttribute("aria-label", "Browse game top-ups");
-  promoLink.style.cssText = "display:block;width:100%;height:100%;";
+  const track = document.createElement("div");
+  track.style.cssText = "display:flex;width:100%;height:100%;transition:transform 450ms ease;";
+  promoBanner.appendChild(track);
 
-  const promoImage = document.createElement("img");
-  promoImage.src = "IMG_3596.png?v=1";
-  promoImage.alt = "ITZZY Topup promotion";
-  promoImage.loading = "eager";
-  promoImage.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;";
+  promoImages.forEach((item, index) => {
+    const slide = document.createElement("a");
+    slide.href = "#catalog";
+    slide.setAttribute("aria-label", `Promotion ${index + 1}: browse top-ups`);
+    slide.style.cssText = "display:block;position:relative;flex:0 0 100%;width:100%;height:100%;";
 
-  promoLink.appendChild(promoImage);
-  promoBanner.appendChild(promoLink);
+    const image = document.createElement("img");
+    image.src = `${item.src}?v=1`;
+    image.alt = item.alt;
+    image.loading = index === 0 ? "eager" : "lazy";
+    image.style.cssText = "display:block;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:inherit;";
+    slide.appendChild(image);
+    track.appendChild(slide);
+  });
+
+  const dots = document.createElement("div");
+  dots.setAttribute("aria-label", "Promotion slides");
+  dots.style.cssText = "position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px;z-index:2;";
+  promoBanner.appendChild(dots);
+
+  let activeSlide = 0;
+  let autoSlide;
+  const dotButtons = promoImages.map((_, index) => {
+    const dot = document.createElement("button");
+    dot.type = "button";
+    dot.setAttribute("aria-label", `Show promotion ${index + 1}`);
+    dot.style.cssText = "width:9px;height:9px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.55);cursor:pointer;";
+    dot.addEventListener("click", () => {
+      showSlide(index);
+      startAutoSlide();
+    });
+    dots.appendChild(dot);
+    return dot;
+  });
+
+  function showSlide(index) {
+    activeSlide = (index + promoImages.length) % promoImages.length;
+    track.style.transform = `translateX(-${activeSlide * 100}%)`;
+    dotButtons.forEach((dot, dotIndex) => {
+      dot.style.background = dotIndex === activeSlide ? "#f59e0b" : "rgba(255,255,255,.55)";
+      dot.setAttribute("aria-current", String(dotIndex === activeSlide));
+    });
+  }
+
+  function startAutoSlide() {
+    window.clearInterval(autoSlide);
+    autoSlide = window.setInterval(() => showSlide(activeSlide + 1), 4000);
+  }
+
+  let touchStartX = 0;
+  promoBanner.addEventListener("touchstart", event => {
+    touchStartX = event.changedTouches[0].clientX;
+  }, { passive: true });
+  promoBanner.addEventListener("touchend", event => {
+    const deltaX = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(deltaX) > 40) {
+      showSlide(activeSlide + (deltaX < 0 ? 1 : -1));
+      startAutoSlide();
+    }
+  }, { passive: true });
+
+  showSlide(0);
+  startAutoSlide();
 }
 
 const snowCanvas = document.getElementById("snowCanvas");
