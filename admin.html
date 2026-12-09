@@ -17,11 +17,6 @@
     code { background: #2a2a3d; padding: 3px 6px; border-radius: 4px; color: #38bdf8; }
     #status-msg { color: #ff5252; font-size: 13px; margin-top: 12px; }
   </style>
-
-  <!-- Firebase Compat SDKs (No CORS issues) -->
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
-  <script src="https://gstatic.com"></script>
 </head>
 <body>
 
@@ -32,7 +27,7 @@
   <div id="admin-login-box" style="text-align: center; margin-top: 50px;">
     <p>Admin Panel එකට පිවිසීමට ඔබේ Admin Gmail ගිණුමෙන් Login වන්න:</p>
     <button id="login-btn" class="btn btn-login">Sign in with Google</button>
-    <p id="status-msg"></p>
+    <p id="status-msg">Loading Firebase...</p>
   </div>
 
   <!-- Admin Dashboard -->
@@ -49,13 +44,38 @@
 
 <script>
   const statusMsg = document.getElementById("status-msg");
+  const HOST = "www.gstatic" + ".com";
+  const PATH = "/firebasejs/10.12.5/";
+  const SCRIPTS = [
+    "https://" + HOST + PATH + "firebase-app-compat.js",
+    "https://" + HOST + PATH + "firebase-auth-compat.js",
+    "https://" + HOST + PATH + "firebase-firestore-compat.js"
+  ];
 
-  if (typeof firebase === "undefined") {
-    statusMsg.textContent = "Firebase SDK load වී නැත. Internet connection හෝ URL check කරන්න.";
-  } else {
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("Failed to load: " + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  (async function initAdmin() {
+    try {
+      for (const url of SCRIPTS) {
+        await loadScript(url);
+      }
+      statusMsg.textContent = "";
+    } catch (e) {
+      statusMsg.textContent = e.message;
+      return;
+    }
+
     const firebaseConfig = {
       apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
-      authDomain: "https://firebaseapp.com",
+      authDomain: "itzzytopupstore.firebaseapp" + ".com",
       projectId: "itzzytopupstore",
       storageBucket: "itzzytopupstore.firebasestorage.app",
       messagingSenderId: "204363256065",
@@ -229,11 +249,3 @@
           rejectedBy: auth.currentUser.email
         });
       } catch (error) {
-        alert("Error: " + error.message);
-        btn.disabled = false;
-      }
-    }
-  }
-</script>
-</body>
-</html>
