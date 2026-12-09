@@ -15,6 +15,7 @@
     .btn-reject { background: #ff5252; color: #fff; }
     .btn-login { background: #f59e0b; color: #000; padding: 12px 20px; font-size: 15px; }
     code { background: #2a2a3d; padding: 3px 6px; border-radius: 4px; color: #38bdf8; }
+    #status-msg { color: #ff5252; font-size: 13px; margin-top: 12px; }
   </style>
 </head>
 <body>
@@ -26,6 +27,7 @@
   <div id="admin-login-box" style="text-align: center; margin-top: 50px;">
     <p>Admin Panel එකට පිවිසීමට ඔබේ Admin Gmail ගිණුමෙන් Login වන්න:</p>
     <button id="login-btn" class="btn btn-login">Sign in with Google</button>
+    <p id="status-msg"></p>
   </div>
 
   <!-- Admin Dashboard -->
@@ -41,177 +43,196 @@
 </div>
 
 <script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
-  import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, runTransaction, serverTimestamp } from "https://gstatic.com";
+  const statusMsg = document.getElementById("status-msg");
+  const SDK_BASE = "https://gstatic.com";
 
-  const firebaseConfig = {
-    apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
-    authDomain: "https://firebaseapp.com",
-    projectId: "itzzytopupstore",
-    storageBucket: "itzzytopupstore.firebasestorage.app",
-    messagingSenderId: "204363256065",
-    appId: "1:204363256065:web:24d16f55ef178285d20b00"
-  };
+  try {
+    const { initializeApp } = await import(`${SDK_BASE}/firebase-app.js`);
+    const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = await import(`${SDK_BASE}/firebase-auth.js`);
+    const { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, runTransaction, serverTimestamp } = await import(`${SDK_BASE}/firebase-firestore.js`);
 
-  const ADMIN_EMAIL = "tharukaashinsa07@gmail.com";
+    const firebaseConfig = {
+      apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
+      authDomain: "https://firebaseapp.com",
+      projectId: "itzzytopupstore",
+      storageBucket: "itzzytopupstore.firebasestorage.app",
+      messagingSenderId: "204363256065",
+      appId: "1:204363256065:web:24d16f55ef178285d20b00"
+    };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
+    const ADMIN_EMAIL = "tharukaashinsa07@gmail.com";
 
-  let unsubscribeRequests = null;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
-  document.getElementById("login-btn").addEventListener("click", async () => {
-    try {
-      await signInWithPopup(auth, provider);
-    } catch (error) {
-      alert("Login Error: " + error.message);
-    }
-  });
+    let unsubscribeRequests = null;
 
-  document.getElementById("logout-btn").addEventListener("click", async () => {
-    if (unsubscribeRequests) unsubscribeRequests();
-    await signOut(auth);
-  });
+    // Redirect login result check (Phone browsers වලට වැදගත්)
+    getRedirectResult(auth).catch((err) => {
+      statusMsg.textContent = "Redirect Login Error: " + err.message;
+    });
 
-  onAuthStateChanged(auth, (user) => {
-    if (user) {
-      if (user.email === ADMIN_EMAIL) {
-        document.getElementById("admin-login-box").style.display = "none";
-        document.getElementById("admin-dashboard").style.display = "block";
-        document.getElementById("admin-email-display").textContent = "Admin: " + user.email;
-        loadPendingRequests();
-      } else {
-        alert("❌ Access Denied! ඔබට මෙම පිටුවට පිවිසීමට අවසර නැත.");
-        signOut(auth);
+    document.getElementById("login-btn").addEventListener("click", async () => {
+      statusMsg.textContent = "Opening Google Sign-In...";
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (error) {
+        if (error.code === "auth/popup-blocked" || error.code === "auth/cancelled-popup-request") {
+          statusMsg.textContent = "Popup blocked. Redirecting to Google Sign-In...";
+          await signInWithRedirect(auth, provider);
+        } else {
+          statusMsg.textContent = "Login Error: " + error.message;
+        }
       }
-    } else {
-      document.getElementById("admin-login-box").style.display = "block";
-      document.getElementById("admin-dashboard").style.display = "none";
+    });
+
+    document.getElementById("logout-btn").addEventListener("click", async () => {
+      if (unsubscribeRequests) unsubscribeRequests();
+      await signOut(auth);
+    });
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        if (user.email === ADMIN_EMAIL) {
+          statusMsg.textContent = "";
+          document.getElementById("admin-login-box").style.display = "none";
+          document.getElementById("admin-dashboard").style.display = "block";
+          document.getElementById("admin-email-display").textContent = "Admin: " + user.email;
+          loadPendingRequests();
+        } else {
+          statusMsg.textContent = "❌ Access Denied! (" + user.email + ") හට අවසර නැත.";
+          signOut(auth);
+        }
+      } else {
+        document.getElementById("admin-login-box").style.display = "block";
+        document.getElementById("admin-dashboard").style.display = "none";
+      }
+    });
+
+    function loadPendingRequests() {
+      if (unsubscribeRequests) unsubscribeRequests();
+
+      const q = query(collection(db, "deposit_requests"), where("status", "==", "pending"));
+      unsubscribeRequests = onSnapshot(q, (snapshot) => {
+        const listDiv = document.getElementById("requests-list");
+        listDiv.innerHTML = "";
+
+        if (snapshot.empty) {
+          listDiv.innerHTML = "<p style='color: #888;'>දැනට Pending Requests කිසිවක් නැත.</p>";
+          return;
+        }
+
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const reqId = docSnap.id;
+          const amount = Number(data.amount) || 0;
+
+          const card = document.createElement("div");
+          card.className = "card";
+
+          const userP = document.createElement("p");
+          userP.innerHTML = "<strong>User:</strong> ";
+          userP.append(document.createTextNode(`${data.userName || "No Name"} (${data.userEmail || "No Email"})`));
+
+          const methodP = document.createElement("p");
+          methodP.innerHTML = "<strong>Method:</strong> ";
+          const methodSpan = document.createElement("span");
+          methodSpan.style.color = "#f59e0b";
+          methodSpan.textContent = data.method || "-";
+          methodP.appendChild(methodSpan);
+
+          const amountP = document.createElement("p");
+          amountP.innerHTML = "<strong>Amount:</strong> ";
+          const amountSpan = document.createElement("span");
+          amountSpan.style.cssText = "color: #00e676; font-size: 18px; font-weight: bold;";
+          amountSpan.textContent = `Rs. ${amount}`;
+          amountP.appendChild(amountSpan);
+
+          const refP = document.createElement("p");
+          refP.style.marginBottom = "12px";
+          refP.innerHTML = "<strong>Ref ID:</strong> ";
+          const refCode = document.createElement("code");
+          refCode.textContent = data.refId || "-";
+          refP.appendChild(refCode);
+
+          const approveBtn = document.createElement("button");
+          approveBtn.className = "btn btn-approve";
+          approveBtn.textContent = "✅ Approve & Add Balance";
+          approveBtn.addEventListener("click", () => approveDeposit(reqId, data.uid, amount, approveBtn));
+
+          const rejectBtn = document.createElement("button");
+          rejectBtn.className = "btn btn-reject";
+          rejectBtn.textContent = "❌ Reject";
+          rejectBtn.addEventListener("click", () => rejectDeposit(reqId, rejectBtn));
+
+          card.append(userP, methodP, amountP, refP, approveBtn, rejectBtn);
+          listDiv.appendChild(card);
+        });
+      }, (error) => {
+        document.getElementById("requests-list").innerHTML = `<p style='color:#ff5252;'>Error: ${error.message}</p>`;
+      });
     }
-  });
 
-  function loadPendingRequests() {
-    if (unsubscribeRequests) unsubscribeRequests();
-
-    const q = query(collection(db, "deposit_requests"), where("status", "==", "pending"));
-    unsubscribeRequests = onSnapshot(q, (snapshot) => {
-      const listDiv = document.getElementById("requests-list");
-      listDiv.innerHTML = "";
-
-      if (snapshot.empty) {
-        listDiv.innerHTML = "<p style='color: #888;'>දැනට Pending Requests කිසිවක් නැත.</p>";
+    async function approveDeposit(reqId, uid, amount, btn) {
+      if (!uid || amount <= 0) {
+        alert("Invalid user ID or amount.");
         return;
       }
+      if (!confirm(`Rs. ${amount} ක් මෙම පරිශීලකයාගේ Wallet එකට එකතු කරන්නද?`)) return;
 
-      snapshot.forEach((docSnap) => {
-        const data = docSnap.data();
-        const reqId = docSnap.id;
-        const amount = Number(data.amount) || 0;
+      btn.disabled = true;
+      btn.textContent = "Processing...";
 
-        const card = document.createElement("div");
-        card.className = "card";
+      try {
+        const reqRef = doc(db, "deposit_requests", reqId);
+        const userRef = doc(db, "users", uid);
 
-        const userP = document.createElement("p");
-        userP.innerHTML = "<strong>User:</strong> ";
-        userP.append(document.createTextNode(`${data.userName || "No Name"} (${data.userEmail || "No Email"})`));
+        await runTransaction(db, async (transaction) => {
+          const reqDoc = await transaction.get(reqRef);
+          if (!reqDoc.exists()) throw new Error("Request එක හමු නොවීය.");
+          if (reqDoc.data().status !== "pending") throw new Error("මෙම Request එක දැනටමත් process කර ඇත.");
 
-        const methodP = document.createElement("p");
-        methodP.innerHTML = "<strong>Method:</strong> ";
-        const methodSpan = document.createElement("span");
-        methodSpan.style.color = "#f59e0b";
-        methodSpan.textContent = data.method || "-";
-        methodP.appendChild(methodSpan);
+          const userDoc = await transaction.get(userRef);
+          const currentBalance = userDoc.exists() ? (Number(userDoc.data().balance) || 0) : 0;
 
-        const amountP = document.createElement("p");
-        amountP.innerHTML = "<strong>Amount:</strong> ";
-        const amountSpan = document.createElement("span");
-        amountSpan.style.cssText = "color: #00e676; font-size: 18px; font-weight: bold;";
-        amountSpan.textContent = `Rs. ${amount}`;
-        amountP.appendChild(amountSpan);
+          transaction.set(userRef, {
+            balance: currentBalance + amount,
+            updatedAt: serverTimestamp()
+          }, { merge: true });
 
-        const refP = document.createElement("p");
-        refP.style.marginBottom = "12px";
-        refP.innerHTML = "<strong>Ref ID:</strong> ";
-        const refCode = document.createElement("code");
-        refCode.textContent = data.refId || "-";
-        refP.appendChild(refCode);
-
-        const approveBtn = document.createElement("button");
-        approveBtn.className = "btn btn-approve";
-        approveBtn.textContent = "✅ Approve & Add Balance";
-        approveBtn.addEventListener("click", () => approveDeposit(reqId, data.uid, amount, approveBtn));
-
-        const rejectBtn = document.createElement("button");
-        rejectBtn.className = "btn btn-reject";
-        rejectBtn.textContent = "❌ Reject";
-        rejectBtn.addEventListener("click", () => rejectDeposit(reqId, rejectBtn));
-
-        card.append(userP, methodP, amountP, refP, approveBtn, rejectBtn);
-        listDiv.appendChild(card);
-      });
-    }, (error) => {
-      document.getElementById("requests-list").innerHTML = `<p style='color:#ff5252;'>Error loading requests: ${error.message}</p>`;
-    });
-  }
-
-  async function approveDeposit(reqId, uid, amount, btn) {
-    if (!uid || amount <= 0) {
-      alert("Invalid user ID or amount.");
-      return;
-    }
-    if (!confirm(`Rs. ${amount} ක් මෙම පරිශීලකයාගේ Wallet එකට එකතු කරන්නද?`)) return;
-
-    btn.disabled = true;
-    btn.textContent = "Processing...";
-
-    try {
-      const reqRef = doc(db, "deposit_requests", reqId);
-      const userRef = doc(db, "users", uid);
-
-      await runTransaction(db, async (transaction) => {
-        const reqDoc = await transaction.get(reqRef);
-        if (!reqDoc.exists()) throw new Error("Request එක හමු නොවීය.");
-        if (reqDoc.data().status !== "pending") throw new Error("මෙම Request එක දැනටමත් process කර ඇත.");
-
-        const userDoc = await transaction.get(userRef);
-        const currentBalance = userDoc.exists() ? (Number(userDoc.data().balance) || 0) : 0;
-
-        transaction.set(userRef, {
-          balance: currentBalance + amount,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-
-        transaction.update(reqRef, {
-          status: "approved",
-          approvedAt: serverTimestamp(),
-          approvedBy: auth.currentUser.email
+          transaction.update(reqRef, {
+            status: "approved",
+            approvedAt: serverTimestamp(),
+            approvedBy: auth.currentUser.email
+          });
         });
-      });
 
-      alert("✅ සාර්ථකයි! Wallet Balance එක Update විය.");
-    } catch (error) {
-      alert("Error: " + error.message);
-      btn.disabled = false;
-      btn.textContent = "✅ Approve & Add Balance";
+        alert("✅ සාර්ථකයි! Wallet Balance එක Update විය.");
+      } catch (error) {
+        alert("Error: " + error.message);
+        btn.disabled = false;
+        btn.textContent = "✅ Approve & Add Balance";
+      }
     }
-  }
 
-  async function rejectDeposit(reqId, btn) {
-    if (!confirm("මෙම Request එක Reject කරන්නද?")) return;
-    btn.disabled = true;
-    try {
-      await updateDoc(doc(db, "deposit_requests", reqId), {
-        status: "rejected",
-        rejectedAt: serverTimestamp(),
-        rejectedBy: auth.currentUser.email
-      });
-    } catch (error) {
-      alert("Error: " + error.message);
-      btn.disabled = false;
+    async function rejectDeposit(reqId, btn) {
+      if (!confirm("මෙම Request එක Reject කරන්නද?")) return;
+      btn.disabled = true;
+      try {
+        await updateDoc(doc(db, "deposit_requests", reqId), {
+          status: "rejected",
+          rejectedAt: serverTimestamp(),
+          rejectedBy: auth.currentUser.email
+        });
+      } catch (error) {
+        alert("Error: " + error.message);
+        btn.disabled = false;
+      }
     }
+  } catch (err) {
+    statusMsg.textContent = "Script Load Error: " + err.message;
   }
 </script>
 </body>
