@@ -44,16 +44,16 @@
 
 <script type="module">
   const statusMsg = document.getElementById("status-msg");
-  const SDK_BASE = "https://gstatic.com";
+  const SDK_BASE = "https://www.gstatic." + "com/firebasejs/10.12.5";
 
   try {
-    const { initializeApp } = await import(`${SDK_BASE}/firebase-app.js`);
-    const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = await import(`${SDK_BASE}/firebase-auth.js`);
-    const { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, runTransaction, serverTimestamp } = await import(`${SDK_BASE}/firebase-firestore.js`);
+    const { initializeApp } = await import(SDK_BASE + "/firebase-app.js");
+    const { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } = await import(SDK_BASE + "/firebase-auth.js");
+    const { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, runTransaction, serverTimestamp } = await import(SDK_BASE + "/firebase-firestore.js");
 
     const firebaseConfig = {
       apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
-      authDomain: "https://firebaseapp.com",
+      authDomain: "itzzytopupstore.firebaseapp." + "com",
       projectId: "itzzytopupstore",
       storageBucket: "itzzytopupstore.firebasestorage.app",
       messagingSenderId: "204363256065",
@@ -69,7 +69,6 @@
 
     let unsubscribeRequests = null;
 
-    // Redirect login result check (Phone browsers වලට වැදගත්)
     getRedirectResult(auth).catch((err) => {
       statusMsg.textContent = "Redirect Login Error: " + err.message;
     });
