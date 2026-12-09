@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Itzzy Store - Admin Panel</title>
+  <style>
+    body { background: #101018; color: #fff; font-family: sans-serif; padding: 20px; margin: 0; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .card { background: #181824; border: 1px solid #2e2e42; padding: 15px; border-radius: 12px; margin-bottom: 12px; }
+    .btn { padding: 8px 14px; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 8px; }
+    .btn-approve { background: #00c853; color: #fff; }
+    .btn-reject { background: #ff5252; color: #fff; }
+    .btn-login { background: #f59e0b; color: #000; padding: 12px 20px; font-size: 15px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2 style="color: #f59e0b; text-align: center;">🔒 Itzzy Store Admin Panel</h2>
+
+  <!-- Login වීමට -->
+  <div id="admin-login-box" style="text-align: center; margin-top: 50px;">
+    <p>Admin Panel එකට පිවිසීමට ඔබේ Admin Gmail ගිණුමෙන් Login වන්න:</p>
+    <button onclick="adminLogin()" class="btn btn-login">Sign in with Google</button>
+  </div>
+
+  <!-- Admin Dashboard (Admin ට පමණක් පෙනේ) -->
+  <div id="admin-dashboard" style="display: none;">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+      <span id="admin-email-display" style="font-size: 13px; color: #aaa;"></span>
+      <button onclick="adminLogout()" class="btn btn-reject" style="padding: 5px 10px; font-size: 12px;">Logout</button>
+    </div>
+
+    <h3 style="border-bottom: 1px solid #333; padding-bottom: 8px;">⏳ Pending Deposit Requests</h3>
+    <div id="requests-list">Loading requests...</div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, increment } from "https://gstatic.com";
+
+  // 1. ඔයාගේ Firebase Config විස්තර මෙතනට දාන්න
+  const firebaseConfig = {
+    apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
+    authDomain: "https://firebaseapp.com",
+    projectId: "itzzytopupstore",
+    storageBucket: "itzzytopupstore.firebasestorage.app",
+    messagingSenderId: "204363256065",
+    appId: "1:204363256065:web:24d16f55ef178285d20b00"
+  };
+
+  // 2. ඔයාගේ Admin Gmail එක මෙතනට දාන්න (වෙන කාටවත් Open වෙන්නේ නැත)
+  const ADMIN_EMAIL = "tharukaashinsa07@gmail.com";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  window.adminLogin = () => signInWithPopup(auth, provider);
+  window.adminLogout = () => signOut(auth);
+
+  // Admin ද කියලා පරීක්ෂා කිරීම
+  onAuthStateChanged(auth, (user) => {
+    if (user) {
+      if (user.email === ADMIN_EMAIL) {
+        document.getElementById("admin-login-box").style.display = "none";
+        document.getElementById("admin-dashboard").style.display = "block";
+        document.getElementById("admin-email-display").innerText = "Admin: " + user.email;
+        loadPendingRequests();
+      } else {
+        alert("❌ Access Denied! ඔබට මෙම පිටුවට පිවිසීමට අවසර නැත.");
+        signOut(auth);
+      }
+    } else {
+      document.getElementById("admin-login-box").style.display = "block";
+      document.getElementById("admin-dashboard").style.display = "none";
+    }
+  });
+
+  // Pending Requests Live පෙන්වීම
+  function loadPendingRequests() {
+    const q = query(collection(db, "deposit_requests"), where("status", "==", "pending"));
+    onSnapshot(q, (snapshot) => {
+      const listDiv = document.getElementById("requests-list");
+      listDiv.innerHTML = "";
+
+      if (snapshot.empty) {
+        listDiv.innerHTML = "<p style='color: #888;'>දැනට Pending Requests කිසිවක් නැත.</p>";
+        return;
+      }
+
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const reqId = docSnap.id;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <p style="margin: 0 0 5px 0;"><strong>User:</strong> ${data.userName} (${data.userEmail})</p>
+          <p style="margin: 0 0 5px 0;"><strong>Method:</strong> <span style="color: #f59e0b;">${data.method}</span></p>
+          <p style="margin: 0 0 5px 0;"><strong>Amount:</strong> <span style="color: #00e676; font-size: 18px; font-weight: bold;">Rs. ${data.amount}</span></p>
+          <p style="margin: 0 0 12px 0;"><strong>Ref ID:</strong> <code style="background: #2a2a3d; padding: 3px 6px; border-radius: 4px;">${data.refId}</code></p>
+          <button class="btn btn-approve" onclick="approveDeposit('${reqId}', '${data.uid}', ${data.amount})">✅ Approve & Add Balance</button>
+          <button class="btn btn-reject" onclick="rejectDeposit('${reqId}')">❌ Reject</button>
+        `;
+        listDiv.appendChild(card);
+      });
+    });
+  }
+
+  // Approve කළ විට User ගේ Wallet Balance එක වැඩි කිරීම
+  window.approveDeposit = async (reqId, uid, amount) => {
+    if (!confirm(`Rs. ${amount} ක් මෙම පරිශීලකයාගේ Wallet එකට එකතු කරන්නද?`)) return;
+
+    try {
+      // 1. User ගේ Balance එකට ගාණ එකතු කරනවා
+      const userRef = doc(db, "users", uid);
+      await updateDoc(userRef, {
+        balance: increment(amount)
+      });
+
+      // 2. Request එක Approved ලෙස මාරු කරනවා
+      const reqRef = doc(db, "deposit_requests", reqId);
+      await updateDoc(reqRef, {
+        status: "approved"
+      });
+
+      alert("✅ සාර්ථකයි! Wallet Balance එක Update විය.");
+    } catch (error) {
+      alert("Error: " + error.message);
+    }
+  };
+
+  // Reject කිරීම
+  window.rejectDeposit = async (reqId) => {
+    if (!confirm("මෙම Request එක Reject කරන්නද?")) return;
+    try {
+      await updateDoc(doc(db, "deposit_requests", reqId), {
+        status: "rejected"
+      });
+    } catch (error) {
+      alert("Error: " + error.message);
+    }
+  };
+</script>
+</body>
+</html>
