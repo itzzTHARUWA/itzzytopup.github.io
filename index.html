@@ -10,7 +10,98 @@
   <link rel="stylesheet" href="menu-icons.css?v=3">
   <style>#snowToggle{position:fixed!important;right:14px!important;bottom:70px!important;z-index:10003!important}</style>
 </head>
+  <!-- Firebase SDK & Wallet Logic -->
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "https://firebaseapp.com",
+    projectId: "itzzytopupstore",
+    storageBucket: "itzzytopupstore.firebasestorage.app",
+    messagingSenderId: "204363256065",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  // Google Login
+  window.loginWithGoogle = async () => {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      alert("Login Error: " + error.message);
+    }
+  };
+
+  // Logout
+  window.logoutUser = () => signOut(auth);
+
+  // Add Funds Button Click (දැනට Alert එකක් පෙන්වයි)
+  window.openAddFunds = () => {
+    alert("Add Funds Form එක ඊළඟ පියවරේදී සම්බන්ධ කරමු!");
+  };
+
+  // User Login & Real-time Balance Check
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      document.getElementById("logged-out-view").style.display = "none";
+      document.getElementById("logged-in-view").style.display = "flex";
+
+      const userRef = doc(db, "users", user.uid);
+      const docSnap = await getDoc(userRef);
+
+      if (!docSnap.exists()) {
+        await setDoc(userRef, {
+          name: user.displayName,
+          email: user.email,
+          balance: 0,
+          createdAt: new Date()
+        });
+      }
+
+      onSnapshot(userRef, (snap) => {
+        if (snap.exists()) {
+          const currentBalance = snap.data().balance || 0;
+          document.getElementById("wallet-balance").innerText = currentBalance.toFixed(2);
+        }
+      });
+    } else {
+      document.getElementById("logged-out-view").style.display = "block";
+      document.getElementById("logged-in-view").style.display = "none";
+    }
+  });
+</script>
+
 <body>
+ <!-- Top-Right Floating Wallet Bar -->
+<div id="top-right-wallet" style="position: fixed; top: 15px; right: 15px; z-index: 9999; background: #181824; color: #fff; padding: 8px 14px; border-radius: 30px; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: 1px solid #2e2e42; font-family: sans-serif; display: flex; align-items: center; gap: 10px;">
+  
+  <!-- Login වෙලා නැති විට -->
+  <div id="logged-out-view">
+    <button onclick="loginWithGoogle()" style="background: #4285F4; color: white; border: none; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-weight: bold; font-size: 13px;">
+      Sign in
+    </button>
+  </div>
+
+  <!-- Login වූ පසු -->
+  <div id="logged-in-view" style="display: none; align-items: center; gap: 8px; font-size: 13px;">
+    <span style="color: #00e676; font-weight: bold;">Rs. <span id="wallet-balance">0.00</span></span>
+    <button onclick="openAddFunds()" style="background: #00c853; color: white; border: none; padding: 4px 10px; border-radius: 15px; cursor: pointer; font-weight: bold; font-size: 12px;">
+      + Add
+    </button>
+    <button onclick="logoutUser()" title="Logout" style="background: #ff5252; color: white; border: none; padding: 4px 8px; border-radius: 50%; cursor: pointer; font-size: 11px;">
+      ✕
+    </button>
+  </div>
+
+</div>
+ 
 <canvas id="snowCanvas" aria-hidden="true"></canvas>
 <button id="snowToggle" type="button" aria-pressed="true">❄ Hima: ON</button>
 <div class="game-intro" id="gameIntro"><div class="intro-core"><div class="scan-ring"></div><img src="IMG_2681.jpeg" alt="ITZZY Logo"></div><h1>ITZZY TOPUP STORE</h1><p>Initializing Gaming Network...</p><div class="intro-loader"><span></span></div></div>
