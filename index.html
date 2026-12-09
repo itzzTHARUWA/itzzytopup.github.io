@@ -8,7 +8,10 @@
   <link rel="stylesheet" href="style.css?v=8">
   <link rel="stylesheet" href="icon-overrides.css?v=5">
   <link rel="stylesheet" href="menu-icons.css?v=3">
-  <style>#snowToggle{position:fixed!important;right:14px!important;bottom:70px!important;z-index:10003!important}</style>
+  <style>
+    #snowToggle{position:fixed!important;right:14px!important;bottom:70px!important;z-index:10003!important}
+    #top-right-wallet{top:72px!important;right:10px!important}
+  </style>
 </head>
 <body>
   <!-- Add Funds Popup Modal -->
@@ -54,7 +57,6 @@
       messagingSenderId: "204363256065",
       appId: "1:204363256065:web:24d16f55ef178285d20b00"
     };
-
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
@@ -62,36 +64,21 @@
     let selectedMethod = "Bank / iPay";
 
     window.loginWithGoogle = async () => {
-      try {
-        await signInWithPopup(auth, provider);
-      } catch (error) {
-        console.error("Google sign-in failed:", error);
-        alert("Login Error: " + error.message);
-      }
+      try { await signInWithPopup(auth, provider); }
+      catch (error) { console.error("Google sign-in failed:", error); alert("Login Error: " + error.message); }
     };
-
     window.logoutUser = async () => {
-      try {
-        await signOut(auth);
-      } catch (error) {
-        console.error("Sign-out failed:", error);
-        alert("Logout Error: " + error.message);
-      }
+      try { await signOut(auth); }
+      catch (error) { console.error("Sign-out failed:", error); alert("Logout Error: " + error.message); }
     };
-
     window.openAddFunds = () => {
-      if (!auth.currentUser) {
-        alert("කරුණාකර පළමුව Sign in වන්න!");
-        return;
-      }
+      if (!auth.currentUser) { alert("කරුණාකර පළමුව Sign in වන්න!"); return; }
       document.getElementById("add-funds-modal").style.display = "flex";
     };
-
     window.closeAddFunds = () => {
       document.getElementById("add-funds-modal").style.display = "none";
       document.getElementById("deposit-msg").textContent = "";
     };
-
     window.selectPayMethod = (method) => {
       selectedMethod = method === "binance" ? "Binance Pay" : "Bank / iPay";
       const isBank = method !== "binance";
@@ -102,18 +89,13 @@
       document.getElementById("tab-binance").style.background = isBank ? "#2a2a3d" : "#f59e0b";
       document.getElementById("tab-binance").style.color = isBank ? "#fff" : "#000";
     };
-
     window.submitDeposit = async () => {
       const user = auth.currentUser;
-      if (!user) {
-        alert("කරුණාකර Login වන්න.");
-        return;
-      }
+      if (!user) { alert("කරුණාකර Login වන්න."); return; }
       const amount = Number.parseFloat(document.getElementById("deposit-amount").value);
       const refId = document.getElementById("deposit-ref").value.trim();
       const msg = document.getElementById("deposit-msg");
       const btn = document.getElementById("submit-deposit-btn");
-
       if (!Number.isFinite(amount) || amount < 50) {
         msg.style.color = "#ff5252";
         msg.textContent = "අවම වශයෙන් Rs. 50 ක් හෝ ඊට වැඩි ගණනක් ඇතුළත් කරන්න.";
@@ -124,7 +106,6 @@
         msg.textContent = "කරුණාකර Transaction / Reference ID එක ඇතුළත් කරන්න.";
         return;
       }
-
       btn.disabled = true;
       btn.textContent = "Submitting...";
       try {
@@ -158,7 +139,6 @@
       const loggedInView = document.getElementById("logged-in-view");
       const balanceElement = document.getElementById("wallet-balance");
       if (!loggedOutView || !loggedInView) return;
-
       if (!user) {
         loggedOutView.style.display = "block";
         loggedInView.style.display = "none";
@@ -166,17 +146,11 @@
       }
       loggedOutView.style.display = "none";
       loggedInView.style.display = "flex";
-
       try {
         const userRef = doc(db, "users", user.uid);
         const userSnapshot = await getDoc(userRef);
         if (!userSnapshot.exists()) {
-          await setDoc(userRef, {
-            name: user.displayName || "",
-            email: user.email || "",
-            balance: 0,
-            createdAt: serverTimestamp()
-          });
+          await setDoc(userRef, { name: user.displayName || "", email: user.email || "", balance: 0, createdAt: serverTimestamp() });
         }
         onSnapshot(userRef, (snapshot) => {
           if (snapshot.exists() && balanceElement) {
