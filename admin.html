@@ -25,14 +25,14 @@
   <!-- Login වීමට -->
   <div id="admin-login-box" style="text-align: center; margin-top: 50px;">
     <p>Admin Panel එකට පිවිසීමට ඔබේ Admin Gmail ගිණුමෙන් Login වන්න:</p>
-    <button onclick="adminLogin()" class="btn btn-login">Sign in with Google</button>
+    <button id="login-btn" class="btn btn-login">Sign in with Google</button>
   </div>
 
-  <!-- Admin Dashboard (Admin ට පමණක් පෙනේ) -->
+  <!-- Admin Dashboard -->
   <div id="admin-dashboard" style="display: none;">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
       <span id="admin-email-display" style="font-size: 13px; color: #aaa;"></span>
-      <button onclick="adminLogout()" class="btn btn-reject" style="padding: 5px 10px; font-size: 12px;">Logout</button>
+      <button id="logout-btn" class="btn btn-reject" style="padding: 5px 10px; font-size: 12px;">Logout</button>
     </div>
 
     <h3 style="border-bottom: 1px solid #333; padding-bottom: 8px;">⏳ Pending Deposit Requests</h3>
@@ -45,7 +45,6 @@
   import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
   import { getFirestore, collection, query, where, onSnapshot, doc, updateDoc, runTransaction, serverTimestamp } from "https://gstatic.com";
 
-  // Main site එකේ තියෙන exact Firebase Config එක
   const firebaseConfig = {
     apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
     authDomain: "https://firebaseapp.com",
@@ -55,7 +54,6 @@
     appId: "1:204363256065:web:24d16f55ef178285d20b00"
   };
 
-  // Admin Gmail එක
   const ADMIN_EMAIL = "tharukaashinsa07@gmail.com";
 
   const app = initializeApp(firebaseConfig);
@@ -65,20 +63,19 @@
 
   let unsubscribeRequests = null;
 
-  window.adminLogin = async () => {
+  document.getElementById("login-btn").addEventListener("click", async () => {
     try {
       await signInWithPopup(auth, provider);
     } catch (error) {
       alert("Login Error: " + error.message);
     }
-  };
+  });
 
-  window.adminLogout = async () => {
+  document.getElementById("logout-btn").addEventListener("click", async () => {
     if (unsubscribeRequests) unsubscribeRequests();
     await signOut(auth);
-  };
+  });
 
-  // Admin ද කියලා පරීක්ෂා කිරීම
   onAuthStateChanged(auth, (user) => {
     if (user) {
       if (user.email === ADMIN_EMAIL) {
@@ -96,7 +93,6 @@
     }
   });
 
-  // Pending Requests Live පෙන්වීම
   function loadPendingRequests() {
     if (unsubscribeRequests) unsubscribeRequests();
 
@@ -146,23 +142,21 @@
         const approveBtn = document.createElement("button");
         approveBtn.className = "btn btn-approve";
         approveBtn.textContent = "✅ Approve & Add Balance";
-        approveBtn.onclick = () => approveDeposit(reqId, data.uid, amount, approveBtn);
+        approveBtn.addEventListener("click", () => approveDeposit(reqId, data.uid, amount, approveBtn));
 
         const rejectBtn = document.createElement("button");
         rejectBtn.className = "btn btn-reject";
         rejectBtn.textContent = "❌ Reject";
-        rejectBtn.onclick = () => rejectDeposit(reqId, rejectBtn);
+        rejectBtn.addEventListener("click", () => rejectDeposit(reqId, rejectBtn));
 
         card.append(userP, methodP, amountP, refP, approveBtn, rejectBtn);
         listDiv.appendChild(card);
       });
     }, (error) => {
-      console.error("Firestore Error:", error);
       document.getElementById("requests-list").innerHTML = `<p style='color:#ff5252;'>Error loading requests: ${error.message}</p>`;
     });
   }
 
-  // Transaction එකක් මගින් ආරක්ෂිතව Approve කර Wallet Balance එක වැඩි කිරීම
   async function approveDeposit(reqId, uid, amount, btn) {
     if (!uid || amount <= 0) {
       alert("Invalid user ID or amount.");
@@ -179,23 +173,17 @@
 
       await runTransaction(db, async (transaction) => {
         const reqDoc = await transaction.get(reqRef);
-        if (!reqDoc.exists()) {
-          throw new Error("Request එක හමු නොවීය.");
-        }
-        if (reqDoc.data().status !== "pending") {
-          throw new Error("මෙම Request එක දැනටමත් process කර ඇත.");
-        }
+        if (!reqDoc.exists()) throw new Error("Request එක හමු නොවීය.");
+        if (reqDoc.data().status !== "pending") throw new Error("මෙම Request එක දැනටමත් process කර ඇත.");
 
         const userDoc = await transaction.get(userRef);
         const currentBalance = userDoc.exists() ? (Number(userDoc.data().balance) || 0) : 0;
 
-        // User document එක තිබුණත් නැතත් balance එක update කරනවා
         transaction.set(userRef, {
           balance: currentBalance + amount,
           updatedAt: serverTimestamp()
         }, { merge: true });
 
-        // Request status එක approved කරනවා
         transaction.update(reqRef, {
           status: "approved",
           approvedAt: serverTimestamp(),
@@ -205,17 +193,14 @@
 
       alert("✅ සාර්ථකයි! Wallet Balance එක Update විය.");
     } catch (error) {
-      console.error("Approve Error:", error);
       alert("Error: " + error.message);
       btn.disabled = false;
       btn.textContent = "✅ Approve & Add Balance";
     }
   }
 
-  // Reject කිරීම
   async function rejectDeposit(reqId, btn) {
     if (!confirm("මෙම Request එක Reject කරන්නද?")) return;
-
     btn.disabled = true;
     try {
       await updateDoc(doc(db, "deposit_requests", reqId), {
