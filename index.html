@@ -18,7 +18,7 @@
 
   const firebaseConfig = {
     apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
-    authDomain: "itzzytopupstore.firebaseapp.com",
+    authDomain: "itzztharuwa.github.io",
     projectId: "itzzytopupstore",
     storageBucket: "itzzytopupstore.firebasestorage.app",
     messagingSenderId: "204363256065",
@@ -76,25 +76,6 @@
       document.getElementById("logged-in-view").style.display = "none";
     }
   });
-</script>
-<script type="module">
-  import { initializeApp } from "https://gstatic.com";
-  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
-  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://gstatic.com";
-
-  const firebaseConfig = {
-    apiKey: "YOUR_API_KEY",
-    authDomain: "https://firebaseapp.com",
-    projectId: "itzzytopupstore",
-    storageBucket: "itzzytopupstore.firebasestorage.app",
-    messagingSenderId: "204363256065",
-    appId: "YOUR_APP_ID"
-  };
-
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
 
   // Sign in Button එක එබුවම වැඩ කරන Function එක
   window.loginWithGoogle = async function() {
@@ -141,15 +122,7 @@
         if (snap.exists()) {
           const currentBalance = snap.data().balance || 0;
           const balSpan = document.getElementById("wallet-balance");
-          if (balSpan) balSpan.innerText = currentBalance.toFixed(2);
-        }
-      });
-    } else {
-      if (loggedOutView) loggedOutView.style.display = "block";
-      if (loggedInView) loggedInView.style.display = "none";
-    }
-  });
-</script>
+          if (balSpan) balSpan.in
 
 <body>
  <!-- Top-Right Floating Wallet Bar -->
