@@ -95,9 +95,94 @@
     };
 
     // Add-funds form/payment flow has not been connected yet.
-    window.openAddFunds = () => {
-      alert("Add Funds Form එක ඊළඟ පියවරේදී සම්බන්ධ කරමු!");
-    };
+      let selectedMethod = "Bank / iPay";
+
+  // Popup Open & Close
+  window.openAddFunds = () => {
+    if (!auth.currentUser) {
+      alert("කරුණාකර පළමුව Sign in වන්න!");
+      return;
+    }
+    document.getElementById("add-funds-modal").style.display = "flex";
+  };
+
+  window.closeAddFunds = () => {
+    document.getElementById("add-funds-modal").style.display = "none";
+    document.getElementById("deposit-msg").innerText = "";
+  };
+
+  // Tab Switch (Bank vs Binance)
+  window.selectPayMethod = (method) => {
+    if (method === "bank") {
+      selectedMethod = "Bank / iPay";
+      document.getElementById("info-bank").style.display = "block";
+      document.getElementById("info-binance").style.display = "none";
+      document.getElementById("tab-bank").style.background = "#f59e0b";
+      document.getElementById("tab-bank").style.color = "#000";
+      document.getElementById("tab-binance").style.background = "#2a2a3d";
+      document.getElementById("tab-binance").style.color = "#fff";
+    } else {
+      selectedMethod = "Binance Pay";
+      document.getElementById("info-bank").style.display = "none";
+      document.getElementById("info-binance").style.display = "block";
+      document.getElementById("tab-binance").style.background = "#f59e0b";
+      document.getElementById("tab-binance").style.color = "#000";
+      document.getElementById("tab-bank").style.background = "#2a2a3d";
+      document.getElementById("tab-bank").style.color = "#fff";
+    }
+  };
+
+  // Deposit Request එක Firebase එකට යැවීම
+  window.submitDeposit = async () => {
+    const user = auth.currentUser;
+    if (!user) return alert("කරුණාකර Login වන්න.");
+
+    const amount = parseFloat(document.getElementById("deposit-amount").value);
+    const refId = document.getElementById("deposit-ref").value.trim();
+    const msg = document.getElementById("deposit-msg");
+    const btn = document.getElementById("submit-deposit-btn");
+
+    if (!amount || amount < 50) {
+      msg.style.color = "#ff5252";
+      msg.innerText = "අවම වශයෙන් Rs. 50 ක් හෝ ඊට වැඩි ගණනක් ඇතුළත් කරන්න.";
+      return;
+    }
+    if (!refId) {
+      msg.style.color = "#ff5252";
+      msg.innerText = "කරුණාකර Transaction / Reference ID එක ඇතුළත් කරන්න.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerText = "Submitting...";
+
+    try {
+      await addDoc(collection(db, "deposit_requests"), {
+        uid: user.uid,
+        userName: user.displayName,
+        userEmail: user.email,
+        method: selectedMethod,
+        amount: amount,
+        refId: refId,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+
+      msg.style.color = "#00e676";
+      msg.innerText = "✅ Request එක සාර්ථකව යොමු විය! මිනිත්තු කිහිපයකින් ඔබේ Wallet Balance එකට එකතු වනු ඇත.";
+      document.getElementById("deposit-amount").value = "";
+      document.getElementById("deposit-ref").value = "";
+      
+      setTimeout(() => { closeAddFunds(); }, 2500);
+    } catch (error) {
+      msg.style.color = "#ff5252";
+      msg.innerText = "Error: " + error.message;
+    } finally {
+      btn.disabled = false;
+      btn.innerText = "Submit Payment Request";
+    }
+  };
+
 
     onAuthStateChanged(auth, async (user) => {
       const loggedOutView = document.getElementById("logged-out-view");
