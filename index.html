@@ -11,6 +11,51 @@
   <style>#snowToggle{position:fixed!important;right:14px!important;bottom:70px!important;z-index:10003!important}</style>
 </head>
 <body>
+  <!-- Add Funds Popup Modal -->
+<div id="add-funds-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 10000; justify-content: center; align-items: center; padding: 15px; box-sizing: border-box; font-family: sans-serif;">
+  <div style="background: #181824; color: #fff; border: 1px solid #f59e0b; border-radius: 15px; max-width: 400px; width: 100%; padding: 20px; position: relative; box-shadow: 0 10px 25px rgba(0,0,0,0.7);">
+    
+    <!-- Close Button -->
+    <button onclick="closeAddFunds()" style="position: absolute; top: 12px; right: 15px; background: none; border: none; color: #aaa; font-size: 20px; cursor: pointer;">✕</button>
+    
+    <h3 style="margin: 0 0 15px 0; color: #f59e0b; text-align: center;">Add Funds to Wallet</h3>
+
+    <!-- Payment Method Tabs -->
+    <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+      <button id="tab-bank" onclick="selectPayMethod('bank')" style="flex: 1; padding: 8px; background: #f59e0b; color: #000; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Bank / iPay</button>
+      <button id="tab-binance" onclick="selectPayMethod('binance')" style="flex: 1; padding: 8px; background: #2a2a3d; color: #fff; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">Binance Pay</button>
+    </div>
+
+    <!-- Bank / iPay Details (ඔයාගේ විස්තර මෙතන Edit කරන්න) -->
+    <div id="info-bank" style="background: #222233; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; line-height: 1.6;">
+      <p style="margin: 0;"><strong>Bank:</strong> Commercial Bank / BOC</p>
+      <p style="margin: 0;"><strong>Account No:</strong> <span style="color: #00e676;">800XXXXXXX</span></p>
+      <p style="margin: 0;"><strong>Account Name:</strong> T. Ashinsa</p>
+      <p style="margin: 5px 0 0 0; font-size: 11px; color: #aaa;">* iPay, Frimi, Genie හෝ ඕනෑම බැංකුවකින් Transfer කර Reference ID එක පහතින් දාන්න.</p>
+    </div>
+
+    <!-- Binance Pay Details (ඔයාගේ විස්තර මෙතන Edit කරන්න) -->
+    <div id="info-binance" style="display: none; background: #222233; padding: 12px; border-radius: 8px; font-size: 13px; margin-bottom: 15px; line-height: 1.6;">
+      <p style="margin: 0;"><strong>Binance Pay ID:</strong> <span style="color: #f59e0b;">123456789</span></p>
+      <p style="margin: 0;"><strong>USDT Rate:</strong> 1 USDT = Rs. 330</p>
+      <p style="margin: 5px 0 0 0; font-size: 11px; color: #aaa;">* USDT එවා Binance Order ID එක සහ LKR වටිනාකම පහතින් දාන්න.</p>
+    </div>
+
+    <!-- Form Inputs -->
+    <label style="font-size: 12px; color: #ccc;">Amount (LKR):</label>
+    <input type="number" id="deposit-amount" placeholder="උදා: 500" style="width: 100%; padding: 10px; margin: 5px 0 12px 0; border-radius: 8px; border: 1px solid #333; background: #101018; color: #fff; box-sizing: border-box;" />
+
+    <label style="font-size: 12px; color: #ccc;">Transaction / Reference ID:</label>
+    <input type="text" id="deposit-ref" placeholder="Ref No / Order ID" style="width: 100%; padding: 10px; margin: 5px 0 15px 0; border-radius: 8px; border: 1px solid #333; background: #101018; color: #fff; box-sizing: border-box;" />
+
+    <button id="submit-deposit-btn" onclick="submitDeposit()" style="width: 100%; padding: 12px; background: #00c853; color: #fff; border: none; border-radius: 8px; font-weight: bold; font-size: 14px; cursor: pointer;">
+      Submit Payment Request
+    </button>
+
+    <p id="deposit-msg" style="margin: 10px 0 0 0; font-size: 12px; text-align: center;"></p>
+  </div>
+</div>
+
   <!-- Firebase SDK & Wallet Logic -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
