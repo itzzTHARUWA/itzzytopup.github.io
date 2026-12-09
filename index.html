@@ -77,6 +77,79 @@
     }
   });
 </script>
+<script type="module">
+  import { initializeApp } from "https://gstatic.com";
+  import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://gstatic.com";
+  import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://gstatic.com";
+
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "https://firebaseapp.com",
+    projectId: "itzzytopupstore",
+    storageBucket: "itzzytopupstore.firebasestorage.app",
+    messagingSenderId: "204363256065",
+    appId: "YOUR_APP_ID"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const provider = new GoogleAuthProvider();
+
+  // Sign in Button එක එබුවම වැඩ කරන Function එක
+  window.loginWithGoogle = async function() {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      alert("Login Error: " + error.message);
+      console.error(error);
+    }
+  };
+
+  // Logout Button එක
+  window.logoutUser = function() {
+    signOut(auth);
+  };
+
+  // + Add Button එක
+  window.openAddFunds = function() {
+    alert("Add Funds Form එක ඊළඟට සම්බන්ධ කරමු!");
+  };
+
+  // User Login වෙලාද කියලා Check කරලා Wallet Balance එක පෙන්වීම
+  onAuthStateChanged(auth, async (user) => {
+    const loggedOutView = document.getElementById("logged-out-view");
+    const loggedInView = document.getElementById("logged-in-view");
+
+    if (user) {
+      if (loggedOutView) loggedOutView.style.display = "none";
+      if (loggedInView) loggedInView.style.display = "flex";
+
+      const userRef = doc(db, "users", user.uid);
+      const docSnap = await getDoc(userRef);
+
+      if (!docSnap.exists()) {
+        await setDoc(userRef, {
+          name: user.displayName,
+          email: user.email,
+          balance: 0,
+          createdAt: new Date()
+        });
+      }
+
+      onSnapshot(userRef, (snap) => {
+        if (snap.exists()) {
+          const currentBalance = snap.data().balance || 0;
+          const balSpan = document.getElementById("wallet-balance");
+          if (balSpan) balSpan.innerText = currentBalance.toFixed(2);
+        }
+      });
+    } else {
+      if (loggedOutView) loggedOutView.style.display = "block";
+      if (loggedInView) loggedInView.style.display = "none";
+    }
+  });
+</script>
 
 <body>
  <!-- Top-Right Floating Wallet Bar -->
