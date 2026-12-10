@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0d0d10">
   <title>ITZZY TOPUP STORE ⚡</title>
-  <link rel="stylesheet" href="style.css?v=8">
+  <link rel="stylesheet" href="style.css?v=12">
   <link rel="stylesheet" href="icon-overrides.css?v=5">
   <link rel="stylesheet" href="menu-icons.css?v=3">
   <style>
@@ -14,171 +14,42 @@
   </style>
 </head>
 <body>
-  <!-- Add Funds Popup Modal -->
-  <div id="add-funds-modal" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:10000;justify-content:center;align-items:center;padding:15px;box-sizing:border-box;font-family:sans-serif;">
-    <div style="background:#181824;color:#fff;border:1px solid #f59e0b;border-radius:15px;max-width:400px;width:100%;padding:20px;position:relative;box-shadow:0 10px 25px rgba(0,0,0,0.7);">
-      <button onclick="closeAddFunds()" aria-label="Close" style="position:absolute;top:12px;right:15px;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer;">✕</button>
-      <h3 style="margin:0 0 15px;color:#f59e0b;text-align:center;">Add Funds to Wallet</h3>
-      <div style="display:flex;gap:10px;margin-bottom:15px;">
-        <button id="tab-bank" onclick="selectPayMethod('bank')" style="flex:1;padding:8px;background:#f59e0b;color:#000;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Bank / iPay</button>
-        <button id="tab-binance" onclick="selectPayMethod('binance')" style="flex:1;padding:8px;background:#2a2a3d;color:#fff;border:none;border-radius:8px;font-weight:bold;cursor:pointer;">Binance Pay</button>
+  <div id="add-funds-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:10000;justify-content:center;align-items:center;padding:15px;font-family:sans-serif">
+    <div style="background:#181824;color:#fff;border:1px solid #f59e0b;border-radius:15px;max-width:400px;width:100%;padding:20px;position:relative">
+      <button id="close-add-funds" aria-label="Close" style="position:absolute;top:12px;right:15px;background:none;border:none;color:#aaa;font-size:20px;cursor:pointer">✕</button>
+      <h3 style="margin:0 0 15px;color:#f59e0b;text-align:center">Add Funds to Wallet</h3>
+      <div style="display:flex;gap:10px;margin-bottom:15px">
+        <button id="tab-bank" style="flex:1;padding:8px;background:#f59e0b;color:#000;border:none;border-radius:8px;font-weight:bold">Bank / iPay</button>
+        <button id="tab-binance" style="flex:1;padding:8px;background:#2a2a3d;color:#fff;border:none;border-radius:8px;font-weight:bold">Binance Pay</button>
       </div>
-      <div id="info-bank" style="background:#222233;padding:12px;border-radius:8px;font-size:13px;margin-bottom:15px;line-height:1.6;">
-        <p style="margin:0;"><strong>Bank:</strong> Commercial Bank / BOC</p>
-        <p style="margin:0;"><strong>Account No:</strong> <span style="color:#00e676;">800XXXXXXX</span></p>
-        <p style="margin:0;"><strong>Account Name:</strong> T. Ashinsa</p>
-        <p style="margin:5px 0 0;font-size:11px;color:#aaa;">* iPay, Frimi, Genie හෝ ඕනෑම බැංකුවකින් Transfer කර Reference ID එක පහතින් දාන්න.</p>
+      <div id="info-bank" style="background:#222233;padding:12px;border-radius:8px;font-size:13px;margin-bottom:15px;line-height:1.6">
+        <p><strong>Bank:</strong> Commercial Bank / BOC</p><p><strong>Account No:</strong> <span style="color:#00e676">800XXXXXXX</span></p><p><strong>Account Name:</strong> T. Ashinsa</p>
       </div>
-      <div id="info-binance" style="display:none;background:#222233;padding:12px;border-radius:8px;font-size:13px;margin-bottom:15px;line-height:1.6;">
-        <p style="margin:0;"><strong>Binance Pay ID:</strong> <span style="color:#f59e0b;">123456789</span></p>
-        <p style="margin:0;"><strong>USDT Rate:</strong> 1 USDT = Rs. 330</p>
-        <p style="margin:5px 0 0;font-size:11px;color:#aaa;">* USDT එවා Binance Order ID එක සහ LKR වටිනාකම පහතින් දාන්න.</p>
+      <div id="info-binance" style="display:none;background:#222233;padding:12px;border-radius:8px;font-size:13px;margin-bottom:15px;line-height:1.6">
+        <p><strong>Binance Pay ID:</strong> <span style="color:#f59e0b">123456789</span></p><p><strong>USDT Rate:</strong> 1 USDT = Rs. 330</p>
       </div>
-      <label for="deposit-amount" style="font-size:12px;color:#ccc;">Amount (LKR):</label>
-      <input type="number" id="deposit-amount" min="50" step="1" placeholder="උදා: 500" style="width:100%;padding:10px;margin:5px 0 12px;border-radius:8px;border:1px solid #333;background:#101018;color:#fff;box-sizing:border-box;">
-      <label for="deposit-ref" style="font-size:12px;color:#ccc;">Transaction / Reference ID:</label>
-      <input type="text" id="deposit-ref" placeholder="Ref No / Order ID" style="width:100%;padding:10px;margin:5px 0 15px;border-radius:8px;border:1px solid #333;background:#101018;color:#fff;box-sizing:border-box;">
-      <button id="submit-deposit-btn" onclick="submitDeposit()" style="width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:8px;font-weight:bold;font-size:14px;cursor:pointer;">Submit Payment Request</button>
-      <p id="deposit-msg" role="status" style="margin:10px 0 0;font-size:12px;text-align:center;"></p>
+      <label for="deposit-amount" style="font-size:12px;color:#ccc">Amount (LKR):</label>
+      <input type="number" id="deposit-amount" min="50" step="1" placeholder="උදා: 500" style="width:100%;padding:10px;margin:5px 0 12px;border-radius:8px;border:1px solid #333;background:#101018;color:#fff">
+      <label for="deposit-ref" style="font-size:12px;color:#ccc">Transaction / Reference ID:</label>
+      <input type="text" id="deposit-ref" placeholder="Ref No / Order ID" style="width:100%;padding:10px;margin:5px 0 15px;border-radius:8px;border:1px solid #333;background:#101018;color:#fff">
+      <button id="submit-deposit-btn" style="width:100%;padding:12px;background:#00c853;color:#fff;border:none;border-radius:8px;font-weight:bold">Submit Payment Request</button>
+      <p id="deposit-msg" role="status" style="margin:10px 0 0;font-size:12px;text-align:center"></p>
     </div>
   </div>
 
-  <!-- Firebase SDK & Wallet Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, onSnapshot, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",
-      authDomain: "itzzytopupstore.firebaseapp.com",
-      projectId: "itzzytopupstore",
-      storageBucket: "itzzytopupstore.firebasestorage.app",
-      messagingSenderId: "204363256065",
-      appId: "1:204363256065:web:24d16f55ef178285d20b00"
-    };
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    const provider = new GoogleAuthProvider();
-    let selectedMethod = "Bank / iPay";
-
-    window.loginWithGoogle = async () => {
-      try { await signInWithPopup(auth, provider); }
-      catch (error) { console.error("Google sign-in failed:", error); alert("Login Error: " + error.message); }
-    };
-    window.logoutUser = async () => {
-      try { await signOut(auth); }
-      catch (error) { console.error("Sign-out failed:", error); alert("Logout Error: " + error.message); }
-    };
-    window.openAddFunds = () => {
-      if (!auth.currentUser) { alert("කරුණාකර පළමුව Sign in වන්න!"); return; }
-      document.getElementById("add-funds-modal").style.display = "flex";
-    };
-    window.closeAddFunds = () => {
-      document.getElementById("add-funds-modal").style.display = "none";
-      document.getElementById("deposit-msg").textContent = "";
-    };
-    window.selectPayMethod = (method) => {
-      selectedMethod = method === "binance" ? "Binance Pay" : "Bank / iPay";
-      const isBank = method !== "binance";
-      document.getElementById("info-bank").style.display = isBank ? "block" : "none";
-      document.getElementById("info-binance").style.display = isBank ? "none" : "block";
-      document.getElementById("tab-bank").style.background = isBank ? "#f59e0b" : "#2a2a3d";
-      document.getElementById("tab-bank").style.color = isBank ? "#000" : "#fff";
-      document.getElementById("tab-binance").style.background = isBank ? "#2a2a3d" : "#f59e0b";
-      document.getElementById("tab-binance").style.color = isBank ? "#fff" : "#000";
-    };
-    window.submitDeposit = async () => {
-      const user = auth.currentUser;
-      if (!user) { alert("කරුණාකර Login වන්න."); return; }
-      const amount = Number.parseFloat(document.getElementById("deposit-amount").value);
-      const refId = document.getElementById("deposit-ref").value.trim();
-      const msg = document.getElementById("deposit-msg");
-      const btn = document.getElementById("submit-deposit-btn");
-      if (!Number.isFinite(amount) || amount < 50) {
-        msg.style.color = "#ff5252";
-        msg.textContent = "අවම වශයෙන් Rs. 50 ක් හෝ ඊට වැඩි ගණනක් ඇතුළත් කරන්න.";
-        return;
-      }
-      if (!refId) {
-        msg.style.color = "#ff5252";
-        msg.textContent = "කරුණාකර Transaction / Reference ID එක ඇතුළත් කරන්න.";
-        return;
-      }
-      btn.disabled = true;
-      btn.textContent = "Submitting...";
-      try {
-        await addDoc(collection(db, "deposit_requests"), {
-          uid: user.uid,
-          userName: user.displayName || "",
-          userEmail: user.email || "",
-          method: selectedMethod,
-          amount,
-          refId,
-          status: "pending",
-          createdAt: serverTimestamp()
-        });
-        msg.style.color = "#00e676";
-        msg.textContent = "✅ Request එක යොමු වුණා. Payment එක verify කළ පසු balance එක update කරනු ඇත.";
-        document.getElementById("deposit-amount").value = "";
-        document.getElementById("deposit-ref").value = "";
-        setTimeout(window.closeAddFunds, 2500);
-      } catch (error) {
-        console.error("Deposit request failed:", error);
-        msg.style.color = "#ff5252";
-        msg.textContent = "Request එක යැවීමට නොහැකි වුණා: " + error.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Submit Payment Request";
-      }
-    };
-
-    onAuthStateChanged(auth, async (user) => {
-      const loggedOutView = document.getElementById("logged-out-view");
-      const loggedInView = document.getElementById("logged-in-view");
-      const balanceElement = document.getElementById("wallet-balance");
-      if (!loggedOutView || !loggedInView) return;
-      if (!user) {
-        loggedOutView.style.display = "block";
-        loggedInView.style.display = "none";
-        return;
-      }
-      loggedOutView.style.display = "none";
-      loggedInView.style.display = "flex";
-      try {
-        const userRef = doc(db, "users", user.uid);
-        const userSnapshot = await getDoc(userRef);
-        if (!userSnapshot.exists()) {
-          await setDoc(userRef, { name: user.displayName || "", email: user.email || "", balance: 0, createdAt: serverTimestamp() });
-        }
-        onSnapshot(userRef, (snapshot) => {
-          if (snapshot.exists() && balanceElement) {
-            const balance = Number(snapshot.data().balance) || 0;
-            balanceElement.textContent = balance.toFixed(2);
-          }
-        }, (error) => console.error("Wallet listener failed:", error));
-      } catch (error) {
-        console.error("Could not load wallet profile:", error);
-        alert("Wallet Error: " + error.message);
-      }
-    });
-  </script>
-
-  <!-- Top-Right Floating Wallet Bar -->
-  <div id="top-right-wallet" style="position:fixed;top:15px;right:15px;z-index:9999;background:#181824;color:#fff;padding:8px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,0.4);border:1px solid #2e2e42;font-family:sans-serif;display:flex;align-items:center;gap:10px;">
-    <div id="logged-out-view"><button onclick="loginWithGoogle()" style="background:#4285F4;color:white;border:none;padding:6px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:13px;">Sign in</button></div>
-    <div id="logged-in-view" style="display:none;align-items:center;gap:8px;font-size:13px;">
-      <span style="color:#00e676;font-weight:bold;">Rs. <span id="wallet-balance">0.00</span></span>
-      <button onclick="openAddFunds()" style="background:#00c853;color:white;border:none;padding:4px 10px;border-radius:15px;cursor:pointer;font-weight:bold;font-size:12px;">+ Add</button>
-      <button onclick="logoutUser()" title="Logout" style="background:#ff5252;color:white;border:none;padding:4px 8px;border-radius:50%;cursor:pointer;font-size:11px;">✕</button>
+  <div id="top-right-wallet" style="position:fixed;top:15px;right:15px;z-index:9999;background:#181824;color:#fff;padding:8px 14px;border-radius:30px;box-shadow:0 4px 12px rgba(0,0,0,.4);border:1px solid #2e2e42;font-family:sans-serif;display:flex;align-items:center;gap:10px">
+    <div id="logged-out-view"><button id="login-btn" style="background:#4285F4;color:white;border:none;padding:6px 14px;border-radius:20px;cursor:pointer;font-weight:bold;font-size:13px">Sign in</button></div>
+    <div id="logged-in-view" style="display:none;align-items:center;gap:8px;font-size:13px">
+      <span style="color:#00e676;font-weight:bold">Rs. <span id="wallet-balance">0.00</span></span>
+      <button id="open-add-funds" style="background:#00c853;color:white;border:none;padding:4px 10px;border-radius:15px;cursor:pointer;font-weight:bold;font-size:12px">+ Add</button>
+      <button id="logout-btn" title="Logout" style="background:#ff5252;color:white;border:none;padding:4px 8px;border-radius:50%;cursor:pointer;font-size:11px">✕</button>
     </div>
   </div>
 
   <canvas id="snowCanvas" aria-hidden="true"></canvas>
   <button id="snowToggle" type="button" aria-pressed="true">❄ Hima: ON</button>
   <div class="game-intro" id="gameIntro"><div class="intro-core"><div class="scan-ring"></div><img src="IMG_2681.jpeg" alt="ITZZY Logo"></div><h1>ITZZY TOPUP STORE</h1><p>Initializing Gaming Network...</p><div class="intro-loader"><span></span></div></div>
-  <header class="app-header"><div class="header-left"><button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button><a href="#home" class="brand"><img src="IMG_2681.jpeg" alt="ITZZY Logo"><span>ITZZY STORE</span></a></div><div class="header-right"><button class="icon-btn" id="searchToggle" aria-label="Search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg></button><a href="https://wa.me" target="_blank" rel="noopener" class="icon-btn profile-btn" aria-label="Support"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"></path><path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path><path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path><path d="M16 17v1a3 3 0 0 1-3 3h-2"></path></svg></a></div></header>
+  <header class="app-header"><div class="header-left"><button class="icon-btn" id="menuBtn" aria-label="Menu">☰</button><a href="#home" class="brand"><img src="IMG_2681.jpeg" alt="ITZZY Logo"><span>ITZZY STORE</span></a></div><div class="header-right"><button class="icon-btn" id="searchToggle" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg></button><a href="https://wa.me" target="_blank" rel="noopener" class="icon-btn profile-btn" aria-label="Support">☎</a></div></header>
   <div class="search-bar" id="searchBar"><input type="text" id="searchInput" placeholder="Search games, topups, giftcards..."></div>
   <nav class="side-nav" id="nav"><a href="#home">Home</a><a href="#catalog">All Games</a><a href="#how">How It Works</a><a href="https://wa.me" target="_blank" rel="noopener">WhatsApp Support</a></nav>
   <main class="container" id="home">
@@ -192,12 +63,12 @@
       <div class="app-card" data-category="topups" data-name="car parking multiplayer"><div class="card-img"><img src="IMG_3566.jpeg" alt="Car Parking"></div><h4>Car Parking</h4><p class="price-from">From Rs. 300</p><button class="topup-btn" data-game="Car Parking Multiplayer">Top Up</button></div>
       <div class="app-card" data-category="giftcards" data-name="Apple USA"><div class="card-img"><img src="IMG_3586.jpeg" alt="Apple USA"></div><h4>Apple Card (US)</h4><p class="price-from">From Rs. 750</p><button class="topup-btn" data-game="Apple USA">Buy Card</button></div>
     </div></section>
-    <section class="info-box" id="how"><h3>⚡ How It Works</h3><div class="info-steps"><div><strong>1. Select</strong><span>Pick your game &amp; pack</span></div><div><strong>2. Enter ID</strong><span>Type your Player ID</span></div><div><strong>3. Pay &amp; Get</strong><span>Fast WhatsApp delivery</span></div></div></section>
-    <section class="payment-box"><h3>💳 Accepted Payment Methods</h3><div class="payment-badges"><span class="pay-badge binance">🟡 Binance Pay</span><span class="pay-badge bank">🏦 Bank Transfer</span><span class="pay-badge ezcash">📱 eZ Cash</span><span class="pay-badge crypto">🪙 Crypto (USDT)</span><span class="pay-badge ipay">⚡ iPay</span></div></section>
-    <section class="reviews-section"><div class="section-head"><h3>⭐ Customer Reviews</h3><span class="rating-pill">4.9 ★ (120+ Orders)</span></div><div class="reviews-slider"><div class="review-card"><div class="rev-top"><strong>Kasun Perera</strong><span class="stars">★★★★★</span></div><p>"Supiri service ekak! Free Fire diamonds tika winadi 2n wage account ekata awa. 100% trusted."</p><small>Free Fire • 310 Diamonds</small></div><div class="review-card"><div class="rev-top"><strong>Nethmi Silva</strong><span class="stars">★★★★★</span></div><p>"Very fast and friendly support on WhatsApp. Got my Weekly Membership without any issue."</p><small>Free Fire • Weekly Membership</small></div><div class="review-card"><div class="rev-top"><strong>Sahan Bandara</strong><span class="stars">★★★★★</span></div><p>"Blood Strike Gold gaththa, gananuth adui ikmanata topup wenawa. Recommended!"</p><small>Blood Strike • 500 Gold</small></div></div></section>
+    <section id="order-history" class="store-section"><div class="section-head"><h3>📦 My Orders</h3></div><div id="order-history-list" style="padding:8px 0;color:#9ca3af">Sign in to view order history.</div></section>
+    <section class="info-box" id="how"><h3>⚡ How It Works</h3><div class="info-steps"><div><strong>1. Select</strong><span>Pick your game &amp; pack</span></div><div><strong>2. Enter ID</strong><span>Type your Player ID</span></div><div><strong>3. Pay &amp; Get</strong><span>Fast wallet delivery</span></div></div></section>
   </main>
   <footer class="site-footer"><div class="footer-links"><a href="#how">About Us</a><a href="#catalog">Top Ups</a><a href="https://wa.me" target="_blank" rel="noopener">Support</a></div><p>© 2026 ITZZY TOPUP STORE · Fast &amp; Secure</p></footer>
-  <nav class="bottom-nav"><a href="#home" class="b-item active"><span>🏠</span><small>Home</small></a><a href="#catalog" class="b-item"><span>🎮</span><small>Catalog</small></a><a href="https://wa.me" target="_blank" rel="noopener" class="b-item"><svg class="support-nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v1"></path><path d="M4 12v3a2 2 0 0 0 2 2h2v-7H6a2 2 0 0 0-2 2"></path><path d="M20 12v3a2 2 0 0 1-2 2h-2v-7h2a2 2 0 0 1 2 2"></path><path d="M16 17v1a3 3 0 0 1-3 3h-2"></path></svg><small>Support</small></a></nav>
-  <script src="script.js?v=9"></script>
+  <nav class="bottom-nav"><a href="#home" class="b-item active"><span>🏠</span><small>Home</small></a><a href="#catalog" class="b-item"><span>🎮</span><small>Catalog</small></a><a href="https://wa.me" target="_blank" rel="noopener" class="b-item"><span>☎</span><small>Support</small></a></nav>
+  <script src="script.js?v=10"></script>
+  <script type="module" src="wallet.js?v=1"></script>
 </body>
 </html>

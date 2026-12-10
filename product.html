@@ -1,27 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ITZZY Product</title>
-  <link rel="stylesheet" href="style.css?v=5">
-</head>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ITZZY Product</title><link rel="stylesheet" href="style.css?v=12"></head>
 <body>
-
-  <main class="container product-page">
-    <a href="index.html" class="back-btn">← Back</a>
-    <h1 id="productName">Select Game</h1>
-
-    <label class="input-label">
-      Player ID
-      <input id="playerId" required placeholder="Enter Player ID">
-    </label>
-
-    <div id="packageGrid" class="package-grid"></div>
-  </main>
-<button id="orderButton" class="submit-btn" type="button" disabled>
-  Order via WhatsApp →
-</button>
-  <script src="product.js?v=7"></script>
+<main class="container product-page">
+  <a href="index.html" class="back-btn">← Back</a>
+  <h1 id="productName">Select Game</h1>
+  <label class="input-label">Player ID<input id="playerId" required maxlength="100" autocomplete="off" placeholder="Enter Player ID"></label>
+  <div id="packageGrid" class="package-grid"></div>
+  <button id="orderButton" class="submit-btn" type="button" disabled>Buy with Wallet →</button>
+  <p id="orderStatus" style="margin-top:12px;text-align:center"></p>
+</main>
+<script type="module" src="product.js?v=2"></script>
 </body>
 </html>
