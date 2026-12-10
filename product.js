@@ -1,10 +1,9 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
-import { getFunctions, httpsCallable } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-functions.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
+import { getFirestore, doc, collection, getDoc, setDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
 
 const firebaseConfig={apiKey:"AIzaSyDPpm_qciSNebF4ZW1HSp-qUQkT8LP_3Ek",authDomain:"itzzytopupstore.firebaseapp.com",projectId:"itzzytopupstore",storageBucket:"itzzytopupstore.firebasestorage.app",messagingSenderId:"204363256065",appId:"1:204363256065:web:24d16f55ef178285d20b00"};
-const app=initializeApp(firebaseConfig); const auth=getAuth(app); const functions=getFunctions(app,"us-central1");
-const placeWalletOrder=httpsCallable(functions,"placeWalletOrder");
+const app=initializeApp(firebaseConfig); const auth=getAuth(app); const db=getFirestore(app);
 
 const gamePackages={
 "Free Fire(SG)":[["25 Diamonds",95],["100 Diamonds",350],["310 Diamonds",1040],["520 Diamonds",1720],["1060 Diamonds",3380],["5600 Diamonds",16850],["Weekly Membership",590],["Monthly Membership",2920]],
@@ -16,14 +15,17 @@ const gamePackages={
 };
 const params=new URLSearchParams(location.search); const game=params.get("game")||"Free Fire(SG)";
 const productName=document.getElementById("productName"); const grid=document.getElementById("packageGrid"); const playerId=document.getElementById("playerId"); const orderButton=document.getElementById("orderButton"); const orderStatus=document.getElementById("orderStatus");
-productName.textContent=game; let selectedPackage=null;
+productName.textContent=game; let selectedPackage=null; let currentUser=null;
+onAuthStateChanged(auth,user=>{currentUser=user;});
+(gamePackages[game]||[]).forEach(([name,price])=>{const card=document.createElement("button");card.type="button";card.className="package-card";const strong=document.createElement("strong");strong.textContent=name;const span=document.createElement("span");span.textContent=`Rs. ${price.toLocaleString()}`;card.append(strong,span);card.addEventListener("click",()=>{document.querySelectorAll(".package-card").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");selectedPackage={name,price};orderButton.disabled=false;});grid.appendChild(card);});
 
-(gamePackages[game]||[]).forEach(([name,price])=>{const card=document.createElement("button");card.type="button";card.className="package-card";card.innerHTML=`<strong>${name}</strong><span>Rs. ${price.toLocaleString()}</span>`;card.addEventListener("click",()=>{document.querySelectorAll(".package-card").forEach(x=>x.classList.remove("selected"));card.classList.add("selected");selectedPackage={name,price};orderButton.disabled=false;});grid.appendChild(card);});
-
+async function ensureProfile(user){const ref=doc(db,"users",user.uid);const snap=await getDoc(ref);if(!snap.exists())await setDoc(ref,{balance:0,email:user.email||"",name:user.displayName||"",createdAt:serverTimestamp()});return ref;}
 orderButton.addEventListener("click",async()=>{
- const id=playerId.value.trim(); if(!auth.currentUser){try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){orderStatus.textContent="Login failed: "+e.message;return;}}
- if(!id){orderStatus.textContent="Please enter your Player ID";playerId.focus();return;} if(!selectedPackage){orderStatus.textContent="Please select a package";return;}
+ const id=playerId.value.trim();if(!currentUser){try{await signInWithPopup(auth,new GoogleAuthProvider());}catch(e){orderStatus.textContent="Login failed: "+e.message;return;}}
+ const user=auth.currentUser;if(!user){orderStatus.textContent="Please sign in first.";return;}if(!id||id.length>100){orderStatus.textContent="Please enter a valid Player ID (maximum 100 characters).";playerId.focus();return;}if(!selectedPackage){orderStatus.textContent="Please select a package";return;}
  orderButton.disabled=true;orderButton.textContent="Processing...";orderStatus.textContent="";
- try{await placeWalletOrder({game,packageName:selectedPackage.name,playerId:id});orderStatus.style.color="#00e676";orderStatus.textContent="✅ Order placed successfully! Your wallet was charged Rs. "+selectedPackage.price;playerId.value="";selectedPackage=null;document.querySelectorAll(".package-card").forEach(x=>x.classList.remove("selected"));}
- catch(e){orderStatus.style.color="#ff5252";orderStatus.textContent=e.message||"Could not place order.";}finally{orderButton.textContent="Buy with Wallet →";}
+ try{const userRef=await ensureProfile(user);const orderRef=doc(collection(db,"orders"));const packageName=selectedPackage.name;const price=selectedPackage.price;
+ await runTransaction(db,async tx=>{const userSnap=await tx.get(userRef);if(!userSnap.exists())throw new Error("Wallet profile is missing. Please try again.");const balance=Number(userSnap.data().balance);if(!Number.isSafeInteger(balance)||balance<price)throw new Error("Insufficient wallet balance! Please add funds.");tx.update(userRef,{balance:balance-price,lastOrderId:orderRef.id,updatedAt:serverTimestamp()});tx.set(orderRef,{uid:user.uid,userEmail:user.email||"",userName:user.displayName||"",game,packageName,price,playerId:id,status:"pending",createdAt:serverTimestamp()});});
+ orderStatus.style.color="#00e676";orderStatus.textContent=`✅ Order placed! Rs. ${price.toLocaleString()} deducted from your wallet.`;playerId.value="";selectedPackage=null;document.querySelectorAll(".package-card").forEach(x=>x.classList.remove("selected"));
+ }catch(e){orderStatus.style.color="#ff5252";orderStatus.textContent=e.message||"Could not place order.";}finally{orderButton.disabled=!selectedPackage;orderButton.textContent="Buy with Wallet →";}
 });
