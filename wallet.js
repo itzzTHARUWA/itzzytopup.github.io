@@ -17,7 +17,9 @@ function selectMethod(type){method=type==="binance"?"Binance Pay":"Bank / iPay";
 document.getElementById("submit-deposit-btn").addEventListener("click",async()=>{const amount=Number(document.getElementById("deposit-amount").value);const refId=document.getElementById("deposit-ref").value.trim();const msg=document.getElementById("deposit-msg");if(!Number.isSafeInteger(amount)||amount<50){msg.style.color="#ff5252";msg.textContent="Minimum Rs. 50 required.";return;}if(!refId){msg.style.color="#ff5252";msg.textContent="Transaction / Reference ID required.";return;}const btn=document.getElementById("submit-deposit-btn");btn.disabled=true;try{await submitDeposit({amount,refId,method});msg.style.color="#00e676";msg.textContent="✅ Deposit request submitted for approval.";document.getElementById("deposit-amount").value="";document.getElementById("deposit-ref").value="";}catch(e){msg.style.color="#ff5252";msg.textContent=e.message||"Could not submit request.";}finally{btn.disabled=false;}});
 
 let walletActionsMenu=null;
-function closeWalletMenu(){if(walletActionsMenu){walletActionsMenu.hidden=true;document.getElementById("wallet-menu-toggle")?.setAttribute("aria-expanded","false");}}
+function closeWalletMenu(){
+ if(walletActionsMenu){walletActionsMenu.style.display="none";walletActionsMenu.hidden=true;document.getElementById("wallet-menu-toggle")?.setAttribute("aria-expanded","false");}
+}
 
 onAuthStateChanged(auth,async user=>{
  if(walletUnsub)walletUnsub();if(orderUnsub)orderUnsub();const loggedOut=document.getElementById("logged-out-view");const loggedIn=document.getElementById("logged-in-view");
@@ -28,7 +30,6 @@ onAuthStateChanged(auth,async user=>{
  const oq=query(collection(db,"orders"),where("uid","==",user.uid));orderUnsub=onSnapshot(oq,snap=>{const rows=[];snap.forEach(d=>rows.push({id:d.id,...d.data()}));rows.sort((a,b)=>(b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));const list=document.getElementById("order-history-list");if(!rows.length){list.textContent="No orders yet.";return;}list.innerHTML="";rows.forEach(o=>{const card=document.createElement("div");card.style.cssText="background:#181824;border:1px solid #2e2e42;border-radius:10px;padding:12px;margin-bottom:10px";card.innerHTML=`<p><strong>${o.game||"-"}</strong> — ${o.packageName||"-"}</p><p style="margin:5px 0">Player ID: <code>${String(o.playerId||"").replace(/[<>]/g,"")}</code></p><p>Rs. ${Number(o.price||0).toFixed(2)} · <span style="color:${o.status==="completed"?"#00e676":o.status==="cancelled"?"#ff5252":"#f59e0b"}">${String(o.status||"pending")}</span></p>`;list.appendChild(card);});},e=>{document.getElementById("order-history-list").textContent="Could not load orders: "+e.message;});
 });
 
-// Keep only the balance button in the header. Add/sign-out actions open in a compact menu.
 const headerRight=document.querySelector(".app-header .header-right");
 const wallet=document.getElementById("top-right-wallet");
 const search=document.getElementById("searchToggle");
@@ -52,12 +53,18 @@ if(headerRight&&wallet&&search&&loggedInView){
   const chevron=document.createElement("span");chevron.textContent="▾";chevron.setAttribute("aria-hidden","true");chevron.style.color="#aaa";toggle.appendChild(chevron);
 
   walletActionsMenu=document.createElement("div");walletActionsMenu.id="wallet-actions-menu";walletActionsMenu.hidden=true;
-  walletActionsMenu.style.cssText="position:absolute;top:calc(100% + 8px);right:0;min-width:150px;padding:8px;background:#181824;border:1px solid #343449;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:7px";
+  walletActionsMenu.style.cssText="display:none;position:absolute;top:calc(100% + 8px);right:0;min-width:150px;padding:8px;background:#181824;border:1px solid #343449;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);flex-direction:column;gap:7px";
   if(addButton){addButton.style.cssText="width:100%;padding:9px 12px;border:0;border-radius:8px;background:#00c853;color:#fff;font-size:13px;font-weight:700;cursor:pointer";walletActionsMenu.appendChild(addButton);}
   if(logoutButton){logoutButton.textContent="Sign out";logoutButton.removeAttribute("title");logoutButton.style.cssText="width:100%;padding:9px 12px;border:1px solid #513131;border-radius:8px;background:#2a1b20;color:#ff7777;font-size:13px;font-weight:700;cursor:pointer";walletActionsMenu.appendChild(logoutButton);}
   loggedInView.style.cssText="display:none;align-items:center;gap:0;font-size:13px";
   loggedInView.append(toggle,walletActionsMenu);
-  toggle.addEventListener("click",event=>{event.stopPropagation();const open=walletActionsMenu.hidden;walletActionsMenu.hidden=!open;toggle.setAttribute("aria-expanded",String(open));});
+
+  toggle.addEventListener("click",event=>{
+    event.stopPropagation();
+    const isClosed=walletActionsMenu.hidden || walletActionsMenu.style.display==="none";
+    if(isClosed){walletActionsMenu.hidden=false;walletActionsMenu.style.display="flex";toggle.setAttribute("aria-expanded","true");}
+    else{closeWalletMenu();}
+  });
   walletActionsMenu.addEventListener("click",event=>event.stopPropagation());
   document.addEventListener("click",closeWalletMenu);
   document.addEventListener("keydown",event=>{if(event.key==="Escape")closeWalletMenu();});
